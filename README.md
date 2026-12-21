@@ -21,6 +21,6 @@
 ## 部署到 GitHub Pages & 交接维护
 
 1. 推送到任意 GitHub 仓库（个人账号或实验室 Organization 均可），例如 `zlab-onboard-page`。
-2. 在仓库 `Settings → Pages → Build and deployment` 中选择 **GitHub Actions**（本仓库已自带 `.github/workflows/pages.yml`），推到 `main` 即自动发布到 `https://<owner>.github.io/zlab-onboard-page/`。
+2. 在仓库 `Settings → Pages → Build and deployment` 中选择 **GitHub Actions**（本仓库已自带 `.github/workflows/pages.yml`），推到 `main` 即自动发布到 `https://<owner>.github.io/zlab-onboard-page/`。如果 owner 的主页仓库绑了自定义域名，项目页面也会跟着走那个域名：目前地址是 `https://zedongpeng.com/zlab-onboard-page/`，该域名过期时需把仓库转到实验室组织。
 3. **日常更新**：所有内容都是 `index.html` 里的普通 HTML（课程、端口都是表格行），直接改即可，无需安装 Node / Ruby。
 4. **交接给下一届**：在 GitHub 仓库 `Settings → Collaborators` 添加学弟学妹，或直接 `Transfer ownership` 移交整个仓库。
