@@ -9,7 +9,7 @@
 1. **人与地点**：赵杰茹老师、过敏意老师、学生工位。
 2. **算力**：本组 4×4090（含 `/hdata` 共享 HF 缓存用法）/ 4×U280 / 闲置主机的注意事项，EPCC 公共 GPU 池端口表。
 3. **连接服务器**：VPN、`ssh-keygen`、把公钥发去开户（本组找张弛，公共池找大群管理员）、`ssh -p`。
-4. **AI 工具**：ZLab 中转站、梯子、T3 Code、CC Switch、PPT 模板。
+4. **AI 工具**：ZLab 中转站、梯子、T3 Code、CC Switch、组会 PPT 模板（附 PDF 预览）。
 5. **投稿**：投稿前、Camera Ready 前都先问赵老师（要加基金号）。
 6. **选课**：学术英语免修；课程表来自彭则栋 2024 年爬选课社区得到的统计（评分、签到、考试、备注），全部放在一个折叠表格里。
 7. **常用网站**：选课社区、交大 LaTeX、正版软件、交大 VI、传承·交大。
@@ -23,5 +23,5 @@
 
 1. 推送到任意 GitHub 仓库（个人账号或实验室 Organization 均可），例如 `zlab-onboard-page`。
 2. 在仓库 `Settings → Pages → Build and deployment` 中选择 **GitHub Actions**（本仓库已自带 `.github/workflows/pages.yml`），推到 `main` 即自动发布到 `https://<owner>.github.io/zlab-onboard-page/`。如果 owner 的主页仓库绑了自定义域名，项目页面也会跟着走那个域名：目前地址是 `https://zedongpeng.com/zlab-onboard-page/`，该域名过期时需把仓库转到实验室组织。
-3. **日常更新**：所有内容都是 `index.html` 里的普通 HTML（课程、端口都是表格行），直接改即可，无需安装 Node / Ruby。
+3. **日常更新**：所有内容都是 `index.html` 里的普通 HTML（课程、端口都是表格行），直接改即可，无需安装 Node / Ruby。`slides-template.pdf` 是 [zedong-html-slides](https://github.com/zedong-peng/zedong-skill/tree/main/zedong-html-slides) 里 `assets/deck.html` 用浏览器打印成的 PDF（页面尺寸 1600×900），模板更新后重新打印一份覆盖即可。
 4. **交接给下一届**：在 GitHub 仓库 `Settings → Collaborators` 添加学弟学妹，或直接 `Transfer ownership` 移交整个仓库。
