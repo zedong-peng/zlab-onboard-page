@@ -189,6 +189,7 @@ details.more[open] > summary { margin-bottom: 12px; }
           <li>
             <div class="k">4× RTX 4090<span class="small">24 GB × 4，无 NVLink</span></div>
             <div class="v">
+              <p>张弛、陈文昊负责运营，有问题找他们。</p>
               <p>不动别人的进程和在用的卡。之后打算找张弛配 Slurm，统一排队用卡。</p>
               <p><code>/home</code> 是固态盘但空间小，数据集、checkpoint 等大文件放 <code>/hdata/users/&lt;用户名&gt;</code>（机械盘，空间大，读写慢）。HuggingFace 模型用共享缓存（说明见 <code>/hdata/README.hf-hub-cache.md</code>）：</p>
               <pre><code>export HF_HOME="$HOME/.cache/huggingface"
@@ -227,7 +228,7 @@ export HF_HUB_CACHE=/hdata/huggingface/hub</code></pre>
         <h2>连接服务器</h2>
         <ol>
           <li>校外先开 SJTU VPN（<a href="https://net.sjtu.edu.cn/" target="_blank" rel="noopener">net.sjtu.edu.cn</a>），校园网直连。</li>
-          <li>生成密钥，把 <code>.pub</code> 公钥发去开户：本组的卡找张弛，EPCC 公共池找微信大群的管理员。只能密钥登录，没有密码。
+          <li>生成密钥，把 <code>.pub</code> 公钥发去开户：本组的卡找张弛（4090 也可以找陈文昊），EPCC 公共池找微信大群的管理员。只能密钥登录，没有密码。
             <pre><code>ssh-keygen -t ed25519
 cat ~/.ssh/id_ed25519.pub</code></pre>
           </li>
