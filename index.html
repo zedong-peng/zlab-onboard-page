@@ -4,2321 +4,390 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ZLab Onboarding · SJTU EPCC 赵杰茹课题组新人指南</title>
-<meta name="description" content="上海交通大学 EPCC 实验室（赵杰茹课题组 / ZLab）新人入组指南：导师与工位、公共与组内算力、SSH 连接生成器、选课攻略与学长推荐。">
+<title>ZLab 新人指南 · SJTU EPCC 赵杰茹课题组</title>
+<meta name="description" content="上海交通大学 EPCC 实验室赵杰茹课题组（ZLab）新人入组指南：人与地点、算力、连接服务器、选课与毕业节点。">
+<link rel="icon" href="data:,">
 <style>
+/* 样式沿用作者个人主页的排版，整理后内联于此，不依赖任何外部字体或脚本：
+   暖纸底色、两种文字颜色、一种强调色；标题与小字用无衬线，正文用衬线；只有浅色。
+   正文最宽 720px；1280px 以上目录放在左侧，窄屏时是顶部一条可展开的目录。 */
 :root {
-  --g-blue: #1a73e8;
-  --g-blue-dark: #1557b0;
-  --g-blue-bg: #e8f0fe;
-  --g-green: #1e8e3e;
-  --g-green-bg: #e6f4ea;
-  --g-yellow: #f9ab00;
-  --g-yellow-text: #b06000;
-  --g-yellow-bg: #fef7e0;
-  --g-red: #d93025;
-  --g-red-bg: #fce8e6;
-  --g-purple: #8430ce;
-  --g-purple-bg: #f3e8fd;
-
-  --surface: #ffffff;
-  --canvas: #f8f9fa;
-  --surface-alt: #f1f3f4;
-  --ink: #202124;
-  --ink-2: #5f6368;
-  --ink-3: #80868b;
-  --border: #dadce0;
-  --border-soft: #e8eaed;
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.04);
-  --shadow-md: 0 1px 3px rgba(60, 64, 67, 0.12), 0 4px 12px rgba(60, 64, 67, 0.08);
-
-  --font-sans: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
-  --topbar-h: 60px;
-  --rail-w: 256px;
+  --bg: #faf9f5; --fg: #141413; --muted: #5e5d59; --line: #e8e6dc; --wash: #f0eee6; --accent: #d97757;
+  --chip: #f5f4ed; --edge: #dedcd1;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+  --serif: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --size-text: 16px; --size-small: 13px;
+  --gutter: 16px;
+  --rail: calc((min(100vw, 1920px) - 2 * var(--gutter) - 176px) / 6 + 16px);
+  color-scheme: light;
 }
+@media (min-width: 600px) { :root { --gutter: 32px; } }
+@media (min-width: 768px) { :root { --gutter: 48px; } }
+@media (min-width: 1280px) { :root { --gutter: 80px; } }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--g-blue); text-decoration: none; }
-a:hover { text-decoration: underline; }
-button, input { font-family: inherit; }
-code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: var(--surface-alt);
-  padding: 1px 5px;
-  border-radius: 5px;
-  color: var(--ink);
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: var(--size-text); line-height: 1.6; }
+a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); overflow-wrap: anywhere; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+b, strong { font-weight: 600; }
+.small { font-size: var(--size-small); line-height: 1.54; letter-spacing: 0.01em; color: var(--muted); }
+
+.col { max-width: calc(720px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.page-head { padding-top: 64px; }
+.eyebrow { font-size: var(--size-small); letter-spacing: 0.01em; color: var(--muted); margin: 0 0 12px; }
+h1, h2, h3 { font-family: var(--sans); font-size: var(--size-text); font-weight: 700; margin: 0; }
+h1 { font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 40px; }
+h2 { line-height: 1.25; margin: 64px 0 20px; }
+h3 { line-height: 1.3; margin: 36px 0 12px; }
+p { margin: 0 0 20px; }
+
+/* 正文 */
+.prose { font-family: var(--serif); }
+.prose > section:first-child h2 { margin-top: 0; }
+.prose h2 { padding-top: 24px; border-top: 1px solid var(--edge); }
+.prose ul, .prose ol { margin: 0 0 20px; padding-left: 24px; }
+.prose li { margin: 8px 0; }
+.prose li::marker { color: var(--muted); }
+.prose code { font: 0.85em/1.5 var(--mono); background: var(--wash); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose pre { background: var(--wash); border-radius: 6px; padding: 16px 18px; overflow-x: auto; margin: 0 0 24px; font: var(--size-small)/1.6 var(--mono); }
+.prose pre code { background: none; padding: 0; font-size: var(--size-small); }
+.note { font-family: var(--sans); font-size: var(--size-small); line-height: 1.6; letter-spacing: 0.01em; color: var(--muted); }
+
+/* 名称 / 说明 两栏的行，用于人、机器与网站 */
+.prose .rows { list-style: none; margin: 0 0 24px; padding: 0; border-bottom: 1px solid var(--line); }
+.prose .rows li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 24px; }
+.rows .k { font-family: var(--sans); font-weight: 600; }
+.rows .k .small { display: block; font-weight: 400; }
+.rows .v p { margin: 0 0 6px; }
+.rows .v p:last-child { margin: 0; }
+@media (min-width: 640px) { .prose .rows li { grid-template-columns: 11em minmax(0, 1fr); } }
+
+/* 表格：无衬线小字，细线分隔 */
+.table { overflow-x: auto; margin: 0 0 24px; -webkit-overflow-scrolling: touch; }
+.table table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: var(--size-small); line-height: 1.54; letter-spacing: 0.01em; }
+.table th, .table td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { font-weight: 400; color: var(--muted); border-bottom-color: var(--fg); white-space: nowrap; }
+.table td:last-child, .table th:last-child { padding-right: 0; }
+.table .nw { white-space: nowrap; }
+.table .mono { font-family: var(--mono); }
+.courses td:first-child { min-width: 10.5em; }
+.courses td:not(:first-child):not(:last-child) { white-space: nowrap; color: var(--muted); }
+.rows details.more { margin: 0; }
+@media (max-width: 639px) {
+  /* 手机上课程表的备注换到下一行，占满整行 */
+  .courses tr { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em 2.4em 2.4em; column-gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .courses thead tr { border-bottom-color: var(--fg); }
+  .courses th, .courses td { padding: 0; border: 0; }
+  .courses td:first-child { min-width: 0; }
+  .courses td:last-child { grid-column: 1 / -1; margin-top: 4px; color: var(--muted); }
+  .courses td:last-child:empty, .courses th:last-child { display: none; }
 }
 
-/* Signature 4-color top accent strip */
-.g-strip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 60;
-  background: linear-gradient(90deg,
-    var(--g-blue) 0% 25%,
-    var(--g-red) 25% 50%,
-    var(--g-yellow) 50% 75%,
-    var(--g-green) 75% 100%);
+details.more { margin: 0 0 24px; }
+details.more > summary { cursor: pointer; font-family: var(--sans); font-size: var(--size-small); letter-spacing: 0.01em; color: var(--muted); padding: 4px 0; }
+details.more > summary:hover { color: var(--fg); }
+details.more[open] > summary { margin-bottom: 12px; }
+
+/* 代码块角上的「复制」 */
+.pre-wrap { position: relative; }
+.pre-wrap .copy { position: absolute; top: 8px; right: 8px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: var(--size-small)/1.54 var(--sans); letter-spacing: 0.01em; color: var(--muted); cursor: pointer; }
+.pre-wrap .copy:hover { color: var(--fg); }
+@media (hover: none) { .prose .pre-wrap pre { padding-top: 40px; } }
+@media (hover: hover) {
+  .pre-wrap .copy { opacity: 0; transition: opacity 0.15s; }
+  .pre-wrap:hover .copy, .pre-wrap .copy:focus-visible { opacity: 1; }
 }
 
-/* Sticky Top App Bar */
-.topbar {
-  position: sticky;
-  top: 3px;
-  z-index: 50;
-  height: var(--topbar-h);
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0 20px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex-shrink: 0;
-  color: var(--ink);
-  text-decoration: none;
-}
-.brand:hover { text-decoration: none; }
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--g-blue-bg);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: var(--ink); }
-.brand-sub { font-size: 11px; color: var(--ink-2); font-weight: 500; }
 
-/* Search box */
-.search-wrap {
-  flex: 1;
-  max-width: 480px;
-  margin: 0 auto;
-  position: relative;
-}
-.search-input {
-  width: 100%;
-  height: 38px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface-alt);
-  padding: 0 46px 0 38px;
-  font-size: 13.5px;
-  color: var(--ink);
-  outline: none;
-  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
-}
-.search-input::placeholder { color: var(--ink-3); }
-.search-input:focus {
-  background: var(--surface);
-  border-color: var(--g-blue);
-  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
-}
-.search-icon {
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--ink-2);
-  pointer-events: none;
-}
-.search-kbd {
-  position: absolute;
-  right: 11px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-2);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 1px 6px;
-  pointer-events: none;
-}
-.search-results {
-  display: none;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  max-height: 420px;
-  overflow-y: auto;
-  z-index: 80;
-  padding: 6px;
-}
-.search-results.open { display: block; }
-.sr-item {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  text-align: left;
-  border: 0;
-  background: transparent;
-  padding: 9px 12px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  color: var(--ink);
-}
-.sr-item:hover { background: var(--surface-alt); }
-.sr-title { font-weight: 600; font-size: 13px; color: var(--ink); }
-.sr-sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
-.sr-tag {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--g-blue-bg);
-  color: var(--g-blue-dark);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.sr-empty { padding: 18px 12px; text-align: center; color: var(--ink-2); font-size: 13px; }
-
-/* Topbar right progress pill */
-.top-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.progress-pill {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px 5px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-.progress-pill:hover { background: var(--surface-alt); border-color: #bdc1c6; }
-.ring-svg { width: 22px; height: 22px; transform: rotate(-90deg); }
-.ring-bg { fill: none; stroke: var(--border-soft); stroke-width: 3; }
-.ring-fg { fill: none; stroke: var(--g-green); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.3s ease; }
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-2);
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.15s, color 0.15s;
-}
-.btn-ghost:hover { background: var(--surface-alt); color: var(--ink); text-decoration: none; }
-
-/* App Shell Layout */
-.shell {
-  max-width: 1380px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: var(--rail-w) minmax(0, 1fr);
-  align-items: stretch;
+/* 目录：窄屏是顶部一条，标出当前一节；1280px 起放到左侧 */
+.post-body { position: relative; }
+.prose section[id] { scroll-margin-top: 56px; }
+.toc { position: sticky; top: 0; z-index: 5; margin-bottom: 40px; font-family: var(--sans); font-size: var(--size-small); line-height: 1.54; letter-spacing: 0.01em; }
+.toc details { background: var(--bg); border-bottom: 1px solid var(--edge); box-shadow: 0 0 0 100vw var(--bg); clip-path: inset(0 -100vw); }
+.toc summary { cursor: pointer; padding: 12px 0; list-style: none; display: flex; align-items: center; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary::after { content: ""; margin: 0 4px 3px auto; width: 6px; height: 6px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); }
+.toc details[open] > summary::after { margin-bottom: 0; transform: rotate(-135deg); }
+.toc-n, .toc li a::before { font-family: var(--mono); color: var(--muted); }
+.toc-n:not(:empty) { margin-right: 16px; }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { border-top: 1px solid var(--edge); counter-increment: toc; }
+.toc li a { display: flex; gap: 16px; padding: 12px 0; text-decoration: none; color: var(--fg); }
+.toc li a::before { content: counter(toc, decimal-leading-zero); flex-shrink: 0; }
+.toc li a[aria-current]::before { color: var(--accent); }
+@media (hover: hover) { .toc ol:hover a:not(:hover) { color: var(--muted); } }
+@media (min-width: 1280px) {
+  .page-head, .post-body > .col:not(.toc), .foot { max-width: calc(min(720px, min(100vw, 1920px) / 2 - 88px) + 2 * var(--gutter)); }
+  .toc { position: absolute; top: 0; bottom: 0; left: max(var(--gutter), calc((100vw - 1920px) / 2 + var(--gutter))); width: var(--rail); max-width: none; margin: 0; padding: 0; }
+  .toc details { position: sticky; top: 32px; border: 0; box-shadow: none; clip-path: none; }
+  .toc details[open] > summary { display: none; }
+  .prose section[id] { scroll-margin-top: 32px; }
 }
 
-/* Left Navigation Rail */
-.rail-col {
-  background: var(--surface);
-  border-right: 1px solid var(--border-soft);
-}
-.rail {
-  position: sticky;
-  top: calc(var(--topbar-h) + 3px);
-  padding: 18px 12px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.rail-section-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  padding: 12px 14px 6px;
-}
-.rail-btn {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: var(--ink-2);
-  padding: 10px 14px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.12s, color 0.12s;
-}
-.rail-btn:hover { background: var(--surface-alt); color: var(--ink); }
-.rail-btn.active {
-  background: var(--g-blue-bg);
-  color: var(--g-blue-dark);
-  font-weight: 600;
-}
-.rail-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
-.rail-badge {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  color: var(--ink-2);
-}
-.rail-btn.active .rail-badge { background: rgba(26, 115, 232, 0.16); color: var(--g-blue-dark); }
-
-.rail-footer {
-  margin-top: auto;
-  padding: 14px;
-  border-radius: var(--radius-md);
-  background: var(--canvas);
-  border: 1px solid var(--border-soft);
-  font-size: 12px;
-  color: var(--ink-2);
-}
-.rail-footer strong { color: var(--ink); display: block; margin-bottom: 4px; }
-.rail-footer p { margin: 0 0 8px; line-height: 1.5; }
-.rail-footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
-.rail-footer-links a { font-size: 12px; font-weight: 500; }
-
-/* Main Content Stage */
-.stage {
-  padding: 28px 36px 72px;
-  min-width: 0;
-}
-.view { display: none; animation: fadeIn 0.16s ease; }
-.view.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Hero Welcome Card */
-.hero {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 28px 32px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 22px;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  top: -60px;
-  right: -40px;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(26, 115, 232, 0.09) 0%, rgba(30, 142, 62, 0.04) 55%, transparent 72%);
-  pointer-events: none;
-}
-.hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--g-blue-dark);
-  background: var(--g-blue-bg);
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-}
-.hero h1 {
-  margin: 0 0 10px;
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 700;
-}
-.hero-lead {
-  margin: 0 0 20px;
-  color: var(--ink-2);
-  max-width: 740px;
-  font-size: 14.5px;
-}
-.hero-progress {
-  max-width: 560px;
-  margin-bottom: 20px;
-}
-.hp-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 12.5px;
-  margin-bottom: 7px;
-}
-.hp-meta strong { color: var(--ink); font-weight: 600; }
-.hp-meta span { color: var(--ink-2); }
-.hp-track {
-  height: 8px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  overflow: hidden;
-}
-.hp-bar {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--g-blue), var(--g-green));
-  transition: width 0.3s ease;
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--g-blue);
-  color: #fff;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s, box-shadow 0.15s;
-}
-.btn-primary:hover { background: var(--g-blue-dark); box-shadow: var(--shadow-sm); text-decoration: none; color: #fff; }
-.btn-tonal {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-.btn-tonal:hover { background: var(--surface-alt); border-color: #bdc1c6; text-decoration: none; }
-
-/* Quick Stat Grid */
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
-}
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-  text-align: left;
-}
-.stat-card:hover {
-  border-color: var(--g-blue);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-}
-.stat-label { font-size: 12px; color: var(--ink-2); font-weight: 500; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.stat-val { font-size: 19px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.25; }
-.stat-sub { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
-
-/* Section Headers */
-.view-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.view-head h2 {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-.view-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; }
-
-.sec-title {
-  font-size: 16px;
-  font-weight: 700;
-  margin: 26px 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.sec-title:first-child { margin-top: 0; }
-
-/* Checklist Modules */
-.phase-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  margin-bottom: 16px;
-  overflow: hidden;
-}
-.phase-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border-soft);
-  background: #fbfcfd;
-}
-.phase-head-left { display: flex; align-items: center; gap: 10px; }
-.phase-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.phase-title { font-size: 14.5px; font-weight: 700; }
-.phase-sub { font-size: 12px; color: var(--ink-2); }
-.phase-count {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.phase-count.done { background: var(--g-green-bg); color: var(--g-green); }
-
-.check-list { list-style: none; margin: 0; padding: 0; }
-.check-item {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 12px;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border-soft);
-  transition: background 0.12s;
-}
-.check-item:last-child { border-bottom: 0; }
-.check-item:hover { background: #fafbfd; }
-.check-item.checked .ci-title { color: var(--ink-3); text-decoration: line-through; }
-.check-box {
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
-  border-radius: 6px;
-  border: 2px solid #bdc1c6;
-  background: var(--surface);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.15s;
-}
-.check-box:hover { border-color: var(--g-blue); }
-.check-item.checked .check-box {
-  background: var(--g-green);
-  border-color: var(--g-green);
-  color: #fff;
-}
-.ci-title { font-weight: 600; font-size: 14px; color: var(--ink); cursor: pointer; }
-.ci-desc { font-size: 12.8px; color: var(--ink-2); margin-top: 3px; line-height: 1.55; }
-.ci-action {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--g-blue);
-  background: var(--g-blue-bg);
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 12px;
-  cursor: pointer;
-  white-space: nowrap;
-  align-self: center;
-}
-.ci-action:hover { background: #d2e3fc; text-decoration: none; }
-
-/* Cards & Grids */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-}
-.card-hover { transition: box-shadow 0.15s, border-color 0.15s; }
-.card-hover:hover { box-shadow: var(--shadow-sm); border-color: #bdc1c6; }
-
-/* People Cards */
-.person-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
-.avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 18px;
-  flex-shrink: 0;
-}
-.avatar-blue { background: var(--g-blue-bg); color: var(--g-blue-dark); }
-.avatar-green { background: var(--g-green-bg); color: var(--g-green); }
-.avatar-amber { background: var(--g-yellow-bg); color: var(--g-yellow-text); }
-.avatar-purple { background: var(--g-purple-bg); color: var(--g-purple); }
-.person-name { font-size: 17px; font-weight: 700; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.person-role { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
-.meta-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-2); }
-.meta-list strong { color: var(--ink); font-weight: 600; }
-
-/* Chips & Badges */
-.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-2);
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.12s;
-}
-.chip:hover { background: var(--surface-alt); color: var(--ink); }
-.chip.active { background: var(--g-blue-bg); border-color: transparent; color: var(--g-blue-dark); font-weight: 600; }
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.b-blue { background: var(--g-blue-bg); color: var(--g-blue-dark); }
-.b-green { background: var(--g-green-bg); color: var(--g-green); }
-.b-amber { background: var(--g-yellow-bg); color: var(--g-yellow-text); }
-.b-red { background: var(--g-red-bg); color: var(--g-red); }
-.b-grey { background: var(--surface-alt); color: var(--ink-2); }
-.b-purple { background: var(--g-purple-bg); color: var(--g-purple); }
-
-/* Callout Alerts */
-.callout {
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 16px;
-  border: 1px solid transparent;
-}
-.callout strong { font-weight: 600; }
-.callout-blue { background: var(--g-blue-bg); border-color: #c2dbff; color: #174ea6; }
-.callout-red { background: var(--g-red-bg); border-color: #f6aea9; color: #a50e0e; }
-.callout-amber { background: var(--g-yellow-bg); border-color: #fde293; color: #8c4a00; }
-.callout-green { background: var(--g-green-bg); border-color: #a8dab5; color: #0d652d; }
-
-/* Compute Cards */
-.hw-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.hw-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.hw-name { font-size: 16px; font-weight: 700; margin: 0; }
-.hw-spec {
-  font-family: var(--font-mono);
-  font-size: 12.2px;
-  color: var(--ink);
-  background: var(--surface-alt);
-  padding: 8px 11px;
-  border-radius: var(--radius-sm);
-}
-.hw-notes { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
-.hw-notes li { margin: 4px 0; }
-
-/* Interactive SSH Config Builder */
-.ssh-builder {
-  background: var(--surface);
-  border: 1px solid #c2dbff;
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
-}
-.ssh-form {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin: 14px 0 12px;
-}
-.field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-2);
-  margin-bottom: 5px;
-}
-.field input {
-  width: 100%;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  padding: 0 11px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--ink);
-  background: var(--canvas);
-  outline: none;
-}
-.field input:focus {
-  background: var(--surface);
-  border-color: var(--g-blue);
-  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12);
-}
-
-/* Copyable Code / Template Box */
-.code-box {
-  background: #202124;
-  color: #e8eaed;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  margin: 12px 0 0;
-}
-.code-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 14px;
-  background: #2d2e31;
-  font-size: 12px;
-  color: #bdc1c6;
-  font-family: var(--font-mono);
-}
-.copy-btn {
-  border: 1px solid #5f6368;
-  background: transparent;
-  color: #e8eaed;
-  border-radius: 6px;
-  padding: 3px 10px;
-  font-size: 11.5px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s;
-}
-.copy-btn:hover { background: rgba(255, 255, 255, 0.12); }
-.code-pre {
-  margin: 0;
-  padding: 13px 16px;
-  font-family: var(--font-mono);
-  font-size: 12.2px;
-  line-height: 1.62;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-/* Tables */
-.table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table.g-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-table.g-table th {
-  text-align: left;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-2);
-  background: #fbfcfd;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-table.g-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-soft);
-  vertical-align: top;
-}
-table.g-table tr:last-child td { border-bottom: 0; }
-table.g-table tbody tr:hover { background: #fafbfd; }
-
-/* Course Controls */
-.course-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.course-search {
-  height: 36px;
-  min-width: 240px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 0 14px;
-  font-size: 13px;
-  color: var(--ink);
-  outline: none;
-}
-.course-search:focus { border-color: var(--g-blue); box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12); }
-.course-name-cell { font-weight: 600; color: var(--ink); }
-.course-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-
-/* Stepper Timeline */
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 20px;
-}
-.step-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px 18px;
-}
-.step-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--g-blue-bg);
-  color: var(--g-blue-dark);
-  font-weight: 700;
-  font-size: 12.5px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 10px;
-}
-.step-card h4 { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; }
-.step-time { font-size: 12px; font-weight: 600; color: var(--g-blue); margin-bottom: 6px; }
-.step-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
-
-/* Bookmarks */
-.bm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.bm-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.bm-card {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--ink);
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
-}
-.bm-card:hover {
-  border-color: var(--g-blue);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
-  text-decoration: none;
-}
-.bm-title { font-weight: 600; font-size: 13.5px; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.bm-host { font-family: var(--font-mono); font-size: 11px; color: var(--g-blue); }
-.bm-desc { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
-
-/* Faculty mini grid */
-.fac-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.fac-chip {
-  display: block;
-  padding: 11px 13px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--ink);
-  text-decoration: none;
-  transition: border-color 0.15s, background 0.15s;
-}
-.fac-chip:hover { border-color: var(--g-blue); background: #fafcff; text-decoration: none; }
-.fac-chip strong { font-size: 13.5px; display: block; }
-.fac-chip span { font-size: 11.5px; color: var(--ink-2); display: block; margin-top: 2px; }
-
-/* Toast */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #202124;
-  color: #fff;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s, transform 0.2s;
-  z-index: 90;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* Mobile horizontal rail */
-.mobile-nav {
-  display: none;
-  position: sticky;
-  top: calc(var(--topbar-h) + 3px);
-  z-index: 40;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 8px 12px;
-  overflow-x: auto;
-  gap: 6px;
-  -webkit-overflow-scrolling: touch;
-}
-.mobile-nav::-webkit-scrollbar { display: none; }
-.m-tab {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink-2);
-  padding: 6px 13px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.m-tab.active { background: var(--g-blue-bg); border-color: transparent; color: var(--g-blue-dark); font-weight: 600; }
-
-/* Responsive Breakpoints */
-@media (max-width: 1120px) {
-  .stat-grid, .timeline, .bm-grid-4, .ssh-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 860px) {
-  .shell { grid-template-columns: 1fr; }
-  .rail-col { display: none; }
-  .mobile-nav { display: flex; }
-  .stage { padding: 20px 16px 56px; }
-  .topbar { padding: 0 12px; gap: 10px; }
-  .brand-sub, .search-kbd, .hide-sm { display: none; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .hero { padding: 22px 20px; }
-}
-@media (max-width: 540px) {
-  .stat-grid, .timeline, .bm-grid, .bm-grid-4, .fac-grid, .ssh-form { grid-template-columns: 1fr; }
-  .check-item { grid-template-columns: 22px minmax(0, 1fr); }
-  .ci-action { grid-column: 2; justify-self: start; margin-top: 6px; }
-}
-@media print {
-  .g-strip, .topbar, .rail-col, .mobile-nav, .toast, .chip-row, .course-toolbar, .copy-btn { display: none !important; }
-  .shell { display: block; }
-  .view { display: block !important; margin-bottom: 32px; }
-  body { background: #fff; }
-}
+.foot { margin-top: 96px; padding-bottom: 64px; }
+.foot::before { content: ""; display: block; border-top: 1px solid var(--edge); margin-bottom: 24px; }
+.foot p { margin: 0 0 6px; }
+@media print { .toc, .pre-wrap .copy { display: none; } }
 </style>
 </head>
 <body>
-<div class="g-strip" aria-hidden="true"></div>
+<main>
+  <header class="col page-head">
+    <p class="eyebrow">上海交通大学 · EPCC 新兴并行计算研究中心 · 赵杰茹课题组（ZLab）</p>
+    <h1>新人入组指南</h1>
+  </header>
 
-<header class="topbar">
-  <a class="brand" href="#overview" data-nav="overview">
-    <div class="brand-mark" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="3" width="8" height="8" rx="2.2" fill="#1a73e8"/>
-        <rect x="13" y="3" width="8" height="8" rx="2.2" fill="#ea4335"/>
-        <rect x="3" y="13" width="8" height="8" rx="2.2" fill="#fbbc04"/>
-        <rect x="13" y="13" width="8" height="8" rx="2.2" fill="#34a853"/>
-      </svg>
-    </div>
-    <div class="brand-text">
-      <span class="brand-title">ZLab Onboarding</span>
-      <span class="brand-sub">SJTU EPCC · 赵杰茹课题组</span>
-    </div>
-  </a>
+  <div class="post-body">
+    <nav class="col toc" aria-label="目录">
+      <details>
+        <summary><span class="toc-n"></span><span class="toc-t">目录</span></summary>
+        <ol>
+          <li><a href="#people">人与地点</a></li>
+          <li><a href="#compute">算力</a></li>
+          <li><a href="#ssh">连接服务器</a></li>
+          <li><a href="#ai">AI 工具</a></li>
+          <li><a href="#courses">选课</a></li>
+          <li><a href="#links">常用网站</a></li>
+        </ol>
+      </details>
+    </nav>
 
-  <div class="search-wrap">
-    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <input id="globalSearch" class="search-input" type="search" placeholder="搜索 8493、U280、张弛、选课、免修、工位、SSH..." autocomplete="off" aria-label="站内搜索">
-    <span class="search-kbd">/</span>
-    <div id="searchResults" class="search-results" role="listbox"></div>
-  </div>
+    <article class="col prose">
 
-  <div class="top-actions">
-    <button class="progress-pill" type="button" data-nav="overview" title="查看入组打卡进度">
-      <svg class="ring-svg" viewBox="0 0 24 24">
-        <circle class="ring-bg" cx="12" cy="12" r="9"/>
-        <circle id="ringFg" class="ring-fg" cx="12" cy="12" r="9" stroke-dasharray="56.55" stroke-dashoffset="56.55"/>
-      </svg>
-      <span id="topProgressText">0 / 12</span>
-    </button>
-    <a class="btn-ghost hide-sm" href="http://epcc.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">EPCC 官网 ↗</a>
-  </div>
-</header>
-
-<nav class="mobile-nav" aria-label="快捷导航">
-  <button class="m-tab active" data-nav="overview">入组打卡</button>
-  <button class="m-tab" data-nav="people">导师与工位</button>
-  <button class="m-tab" data-nav="compute">算力与 SSH</button>
-  <button class="m-tab" data-nav="courses">选课与推荐</button>
-  <button class="m-tab" data-nav="research">科研与毕业</button>
-  <button class="m-tab" data-nav="links">校内导航</button>
-</nav>
-
-<div class="shell">
-  <div class="rail-col">
-  <aside class="rail" aria-label="侧边导航">
-    <div class="rail-section-label">Start Here</div>
-    <button class="rail-btn active" data-nav="overview">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>概览与入组打卡</span>
-      <span class="rail-badge" id="railProgressBadge">0/12</span>
-    </button>
-    <button class="rail-btn" data-nav="people">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span>导师与实验室地图</span>
-    </button>
-
-    <div class="rail-section-label">Resources</div>
-    <button class="rail-btn" data-nav="compute">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-      <span>算力池与 SSH 指南</span>
-      <span class="rail-badge">27 卡</span>
-    </button>
-    <button class="rail-btn" data-nav="courses">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span>选课攻略与推荐</span>
-      <span class="rail-badge">30+课</span>
-    </button>
-
-    <div class="rail-section-label">Campus &amp; Research</div>
-    <button class="rail-btn" data-nav="research">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>科研日常与培养节点</span>
-    </button>
-    <button class="rail-btn" data-nav="links">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      <span>交大常用网站导航</span>
-    </button>
-
-    <div class="rail-footer">
-      <strong>ZLab 交接与安全说明</strong>
-      <p>独立静态站，方便实验室长期维护与交接。页面已隐藏校园网入口 IP 与个人微信号，端口表仅配群内 IP 使用。</p>
-      <div class="rail-footer-links">
-        <a href="https://zjru.github.io/" target="_blank" rel="noopener noreferrer">赵老师主页</a>
-        <a href="https://course.sjtu.plus/" target="_blank" rel="noopener noreferrer">选课社区</a>
-        <a href="#" id="resetProgressLink">重置打卡</a>
-      </div>
-    </div>
-  </aside>
-  </div>
-
-  <main class="stage">
-    <!-- ==================== VIEW 1: OVERVIEW & CHECKLIST ==================== -->
-    <section id="view-overview" class="view active">
-      <div class="hero">
-        <div class="hero-kicker">
-          <span>SJTU 计算机学院 · EPCC 新兴并行计算研究中心 · ZLab</span>
-        </div>
-        <h1>欢迎加入 EPCC · 赵杰茹课题组</h1>
-        <p class="hero-lead">
-          一份给新同学的自助 Onboarding 门户：帮你在一周内搞清「过老师的大实验室与赵老师的本组关系」「公共 19 卡 GPU 池 + 本组 4×4090 / 4×U280 怎么开户、校园网 IP 怎么连、别踩哪些硬件红线」「工位在哪」以及「研究生选课怎么避坑」。所有勾选进度自动存在你本地浏览器。
-        </p>
-
-        <div class="hero-progress">
-          <div class="hp-meta">
-            <strong id="heroProgressLabel">入组进度：0%（0 / 12 项已完成）</strong>
-            <span id="heroProgressHint">先从 Day 1 开始逐项打勾</span>
-          </div>
-          <div class="hp-track"><div id="heroProgressBar" class="hp-bar"></div></div>
-        </div>
-
-        <div class="hero-actions">
-          <button class="btn-primary" type="button" data-nav="compute">查算力表 &amp; 生成 SSH 配置</button>
-          <button class="btn-tonal" type="button" data-nav="courses">看学长选课推荐</button>
-          <button class="btn-tonal" type="button" data-nav="people">导师、联系人与工位</button>
-        </div>
-      </div>
-
-      <div class="stat-grid">
-        <button class="stat-card" type="button" data-nav="people">
-          <div class="stat-label"><span>课题组 &amp; 大实验室</span><span class="badge b-blue">架构</span></div>
-          <div class="stat-val">赵杰茹组 / EPCC</div>
-          <div class="stat-sub">大老板过敏意 · 组内资料找张弛学长</div>
-        </button>
-        <button class="stat-card" type="button" data-nav="compute">
-          <div class="stat-label"><span>本组自有硬件</span><span class="badge b-green">组内</span></div>
-          <div class="stat-val">4×4090 + 4×U280</div>
-          <div class="stat-sub">另有普通闲置 Windows 台式机</div>
-        </button>
-        <button class="stat-card" type="button" data-nav="compute">
-          <div class="stat-label"><span>EPCC 公共算力池</span><span class="badge b-purple">微信大群</span></div>
-          <div class="stat-val">6 节点 · 19 张 GPU</div>
-          <div class="stat-sub">A40×8 · Ada6000×8 · 4090×2 · A100×1</div>
-        </button>
-        <button class="stat-card" type="button" data-nav="courses">
-          <div class="stat-label"><span>选课避坑清单</span><span class="badge b-amber">实测</span></div>
-          <div class="stat-val">30+ 门 CS 研课</div>
-          <div class="stat-sub">Level 1 强推、实修体验与评课入口</div>
-        </button>
-      </div>
-
-      <div class="view-head">
-        <div>
-          <h2>新同学入组 Checklist</h2>
-          <p>按阶段推进，点击任意条目打勾；右侧按钮可直达对应页面或学校系统。</p>
-        </div>
-      </div>
-
-      <div id="checklistContainer"></div>
-    </section>
-
-    <!-- ==================== VIEW 2: PEOPLE & PLACES ==================== -->
-    <section id="view-people" class="view">
-      <div class="view-head">
-        <div>
-          <h2>导师体系、联系人与实验室坐标</h2>
-          <p>先分清「大实验室 EPCC（过老师）」和「本组 ZLab（赵老师）」，再记住两栋楼——别把工位和老师办公室跑混了。</p>
-        </div>
-      </div>
-
-      <h3 class="sec-title">核心导师</h3>
-      <div class="grid-2" style="margin-bottom: 18px;">
-        <div class="card card-hover">
-          <div class="person-head">
-            <div class="avatar avatar-blue">赵</div>
-            <div>
-              <h4 class="person-name">赵杰茹 <span class="badge b-blue">课题组长 · 我们的头</span></h4>
-              <div class="person-role">副教授、博士生导师 · 上海交通大学计算机学院 (EPCC)</div>
+      <section id="people">
+        <h2>人与地点</h2>
+        <ul class="rows">
+          <li>
+            <div class="k">赵杰茹<span class="small">副教授、博导</span></div>
+            <div class="v">
+              <p>我们组的老板</p>
+              <p class="note">电院群楼 3-529 · <a href="mailto:zhao-jieru@sjtu.edu.cn">zhao-jieru@sjtu.edu.cn</a> · <a href="https://zjru.github.io/" target="_blank" rel="noopener">zjru.github.io</a></p>
             </div>
-          </div>
-          <ul class="meta-list">
-            <li><strong>办公室：</strong>闵行校区 电院群楼 3 号楼 529 室（SEIEE 3-529）</li>
-            <li><strong>邮箱：</strong><a href="mailto:zhao-jieru@sjtu.edu.cn">zhao-jieru@sjtu.edu.cn</a></li>
-            <li><strong>研究方向：</strong>AI 编译优化与架构设计、软硬件协同设计（HLS/FPGA）、大模型 KV Cache 管理、具身智能算法与系统协同优化、多模态模型推理加速</li>
-            <li><strong>授课：</strong>《高级计算机系统结构》（秋季，研）、《编译原理》（春季）</li>
-            <li><strong>主页：</strong><a href="https://zjru.github.io/" target="_blank" rel="noopener noreferrer">zjru.github.io ↗</a></li>
-          </ul>
-        </div>
-
-        <div class="card card-hover">
-          <div class="person-head">
-            <div class="avatar avatar-purple">过</div>
-            <div>
-              <h4 class="person-name">过敏意 <span class="badge b-purple">EPCC 负责人 · 过老板</span></h4>
-              <div class="person-role">讲席教授、欧洲科学院院士、IEEE Fellow、CCF 会士</div>
+          </li>
+          <li>
+            <div class="k">过敏意<span class="small">教授</span></div>
+            <div class="v">
+              <p>EPCC 大老板</p>
+              <p class="note">电院群楼 3-415 · <a href="https://cs.sjtu.edu.cn/~guo-my/" target="_blank" rel="noopener">cs.sjtu.edu.cn/~guo-my</a> · <a href="http://epcc.sjtu.edu.cn/" target="_blank" rel="noopener">epcc.sjtu.edu.cn</a></p>
             </div>
-          </div>
-          <ul class="meta-list">
-            <li><strong>办公室：</strong>闵行校区 电院群楼 3 号楼 415 室（SEIEE 3-415）</li>
-            <li><strong>研究方向：</strong>并行与分布式处理、并行编译优化、数据中心资源管理、大规模异构计算与大数据系统</li>
-            <li><strong>实验室：</strong>新兴并行计算研究中心（Emerging Parallel Computing Center, EPCC）带头人</li>
-            <li><strong>主页：</strong><a href="https://cs.sjtu.edu.cn/~guo-my/" target="_blank" rel="noopener noreferrer">cs.sjtu.edu.cn/~guo-my/ ↗</a> · <a href="http://epcc.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">EPCC 官网 ↗</a></li>
-          </ul>
-        </div>
-      </div>
+          </li>
+          <li>
+            <div class="k">学生工位</div>
+            <div class="v"><p>软件大楼（软件学院）2 楼，IPADS 3401 楼下</p></div>
+          </li>
+        </ul>
+      </section>
 
-      <h3 class="sec-title">关键联系人与两栋楼坐标</h3>
-      <div class="grid-3" style="margin-bottom: 18px;">
-        <div class="card">
-          <div class="person-head" style="margin-bottom: 8px;">
-            <div class="avatar avatar-green">张</div>
-            <div>
-              <h4 class="person-name" style="font-size: 15.5px;">张弛学长</h4>
-              <div class="person-role">赵老师组内资料与资源对接人</div>
+      <section id="compute">
+        <h2>算力</h2>
+
+        <h3>本组</h3>
+        <ul class="rows">
+          <li>
+            <div class="k">4× RTX 4090<span class="small">24 GB × 4，无 NVLink</span></div>
+            <div class="v">
+              <p>不动别人的进程和在用的卡。</p>
+              <p>个人文件放 <code>/home</code>，<code>/hdata</code> 只放共享的 HuggingFace 缓存（说明见 <code>/hdata/README.hf-hub-cache.md</code>）：</p>
+              <pre><code>export HF_HOME="$HOME/.cache/huggingface"
+export HF_HUB_CACHE=/hdata/huggingface/hub</code></pre>
             </div>
-          </div>
-          <p style="margin: 0; font-size: 13px; color: var(--ink-2);">
-            本组 <strong>4×4090</strong>、<strong>4×U280 FPGA</strong> 服务器账号、组内资料、工位门禁以及闲置台式机事宜，统一先联系<strong>张弛学长</strong>。
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="person-head" style="margin-bottom: 8px;">
-            <div class="avatar avatar-amber">群</div>
-            <div>
-              <h4 class="person-name" style="font-size: 15.5px;">EPCC 公共群管理员</h4>
-              <div class="person-role">大实验室公共 19 卡 GPU 集群开户</div>
+          </li>
+          <li>
+            <div class="k">4× AMD Alveo U280<span class="small">FPGA，250 GB 内存</span></div>
+            <div class="v">
+              <p><code>86</code> 号卡过热掉过线，优先用 <code>5e</code>。</p>
             </div>
-          </div>
-          <p style="margin: 0; font-size: 13px; color: var(--ink-2);">
-            找学长拉进 <strong>EPCC 微信大群</strong>，查群公告获取集群入口 IP 与管理员名单，私聊发送你的 SSH 公钥即可开户。
-          </p>
-        </div>
+          </li>
+          <li>
+            <div class="k">闲置主机</div>
+            <div class="v"><p>普通台式 Windows，在实验室工位自行沟通寻找</p></div>
+          </li>
+        </ul>
 
-        <div class="card">
-          <div class="person-head" style="margin-bottom: 8px;">
-            <div class="avatar avatar-blue">址</div>
-            <div>
-              <h4 class="person-name" style="font-size: 15.5px;">两栋楼别跑错</h4>
-              <div class="person-role">闵行校区 · 东川路 800 号</div>
+        <h3>EPCC 公共 GPU 池</h3>
+        <div class="table">
+          <table>
+            <thead><tr><th>端口</th><th>GPU</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">8475</td><td>A40 × 4</td></tr>
+              <tr><td class="mono">8481</td><td>A100 × 1</td></tr>
+              <tr><td class="mono">8491</td><td>A40 × 4</td></tr>
+              <tr><td class="mono">8492</td><td>RTX 4090 × 2</td></tr>
+              <tr><td class="mono">8493</td><td>RTX 6000 Ada × 4</td></tr>
+              <tr><td class="mono">8494</td><td>RTX 6000 Ada × 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ssh">
+        <h2>连接服务器</h2>
+        <ol>
+          <li>校外先开 SJTU VPN（<a href="https://net.sjtu.edu.cn/" target="_blank" rel="noopener">net.sjtu.edu.cn</a>），校园网直连。</li>
+          <li>生成密钥，把 <code>.pub</code> 公钥发给 EPCC 微信大群的管理员：
+            <pre><code>ssh-keygen -t ed25519
+cat ~/.ssh/id_ed25519.pub</code></pre>
+          </li>
+          <li>开户后用大群置顶的 IP 和上表端口登录：
+            <pre><code>ssh -p &lt;端口&gt; &lt;用户名&gt;@&lt;群内IP&gt;</code></pre>
+          </li>
+        </ol>
+      </section>
+
+      <section id="ai">
+        <h2>AI 工具</h2>
+        <ul class="rows">
+          <li>
+            <div class="k">中转站</div>
+            <div class="v">
+              <p><a href="https://ttft.asia" target="_blank" rel="noopener">ttft.asia</a>，ZLab 中转站群：每人每周约 50 美元额度，另有共享池，每周刷新。钟震负责运营，赶 DDL 时可以和身边同学调剂额度。</p>
+              <p>不够用可在上游 <a href="https://fengchao-api.com" target="_blank" rel="noopener">fengchao-api.com</a> 自购。</p>
             </div>
-          </div>
-          <ul class="meta-list" style="font-size: 12.5px;">
-            <li><strong>学生工位：</strong><strong>软件大楼（软件学院）2 楼</strong>（IPADS 3401 室正楼下；具体门牌与门禁进组群找学长确认）</li>
-            <li><strong>导师办公室：</strong><strong>电院群楼 3 号楼</strong>（赵老师 3-529 / 过老师 3-415）</li>
-            <li><strong>电院研究生教务：</strong>电院群楼 3-106 / 3-108 / 3-113</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="sec-title">EPCC 其余核心教师速览</h3>
-      <p style="margin: -6px 0 12px; font-size: 13px; color: var(--ink-2);">
-        大实验室经常有联合组会与跨组合作，先混个脸熟（微信公众号：<strong>EPCC Lab</strong>）。
-      </p>
-      <div class="fac-grid">
-        <a class="fac-chip" href="https://lion.sjtu.edu.cn/member/memberDetail?id=12" target="_blank" rel="noopener noreferrer"><strong>朱弘恣 · 教授</strong><span>物联网 / 移动感知与计算</span></a>
-        <a class="fac-chip" href="http://www.cs.sjtu.edu.cn/~lichao/" target="_blank" rel="noopener noreferrer"><strong>李超 · 教授</strong><span>绿色数据中心 / 计算机体系结构</span></a>
-        <a class="fac-chip" href="http://www.cs.sjtu.edu.cn/~chen-quan/" target="_blank" rel="noopener noreferrer"><strong>陈全 · 教授</strong><span>云计算调度 / 并行与分布式系统</span></a>
-        <a class="fac-chip" href="http://www.cs.sjtu.edu.cn/~leng-jw/" target="_blank" rel="noopener noreferrer"><strong>冷静文 · 教授</strong><span>AI 加速器架构 / AI 编译器与系统</span></a>
-        <a class="fac-chip" href="http://www.cs.sjtu.edu.cn/~yshen/" target="_blank" rel="noopener noreferrer"><strong>沈耀 · 高级工程师</strong><span>云计算 / 分布式计算与网络</span></a>
-        <a class="fac-chip" href="https://shixuansun.github.io/" target="_blank" rel="noopener noreferrer"><strong>孙世轩 · 副教授</strong><span>大数据处理 / 高性能图计算</span></a>
-        <a class="fac-chip" href="https://jhc.sjtu.edu.cn/~chen-chen/" target="_blank" rel="noopener noreferrer"><strong>陈晨 · 副教授</strong><span>分布式机器学习 / 缓存与调度</span></a>
-        <a class="fac-chip" href="https://mivenhan.github.io/" target="_blank" rel="noopener noreferrer"><strong>赵涵 · 助理研究员</strong><span>GPU Serverless / 任务调度</span></a>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: COMPUTE & SSH ==================== -->
-    <section id="view-compute" class="view">
-      <div class="view-head">
-        <div>
-          <h2>算力资源池、上机红线与 SSH 速通指南</h2>
-          <p>算力分两层：<strong>赵老师组自有硬件</strong>（找张弛学长）和 <strong>EPCC 微信大群 19 卡公共池</strong>（大群找管理员开户）。所有机器共用校园网入口 IP + 不同端口，本页已隐藏真实 IP。</p>
-        </div>
-      </div>
-
-      <div class="chip-row" id="hwFilters">
-        <button class="chip active" data-hw="all">全部资源</button>
-        <button class="chip" data-hw="group">赵老师组自有</button>
-        <button class="chip" data-hw="epcc">EPCC 公共池 (19卡)</button>
-        <button class="chip" data-hw="gpu">GPU 节点</button>
-        <button class="chip" data-hw="fpga">FPGA</button>
-        <button class="chip" data-hw="host">闲置主机</button>
-      </div>
-
-      <div id="hwGroupSection">
-        <h3 class="sec-title">一、赵老师组自有硬件（联系张弛学长对接）</h3>
-        <div class="grid-3" style="margin-bottom: 18px;">
-          <div class="hw-card" data-tags="group gpu">
-            <div class="hw-top">
-              <div>
-                <h4 class="hw-name">4× RTX 4090 服务器</h4>
-                <span class="badge b-green" style="margin-top: 4px;">本组主力 GPU</span>
-              </div>
-              <span class="badge b-grey">24 GB × 4</span>
+          </li>
+          <li>
+            <div class="k">梯子</div>
+            <div class="v">
+              <p>推荐<a href="https://nanshanproxy.com/subscribe?invite=NS-SCPNN8C4&amp;account=open" target="_blank" rel="noopener">南山</a>，能稳定用 Claude，每月 100 元以上，可问实验室同学拼车。</p>
+              <p>低价订阅见<a href="https://wzyp.cn/shop/AI1xiaomao" target="_blank" rel="noopener">小猫 shop</a>（美国长效手机号、30 元的 Google Pro 订阅、Gmail 账号、各类 AI 账号）。</p>
             </div>
-            <div class="hw-spec">4× NVIDIA RTX 4090 (24 GB) · 无 NVLink · 共享只读 HF 缓存</div>
-            <ul class="hw-notes">
-              <li>适合大模型推理加速、KV Cache、量化、单机微调与系统实验。</li>
-              <li><strong>礼仪红线：</strong>上机先看 <code>nvidia-smi</code>，绝不动他人进程和在用卡；若组内用队列脚本请按队列提交，测严格延迟前在群里打声招呼。</li>
-              <li><strong>磁盘习惯：</strong>大模型与高频读写放高速盘，冷数据放机械盘，<code>/dev/shm</code> 用完及时清。</li>
-            </ul>
-          </div>
-
-          <div class="hw-card" data-tags="group fpga">
-            <div class="hw-top">
-              <div>
-                <h4 class="hw-name">4× Alveo U280 FPGA</h4>
-                <span class="badge b-blue" style="margin-top: 4px;">本组 FPGA 集群</span>
-              </div>
-              <span class="badge b-red">注意温控与内存</span>
+          </li>
+          <li>
+            <div class="k"><a href="https://t3.codes" target="_blank" rel="noopener">T3 Code</a><span class="small">推荐</span></div>
+            <div class="v">
+              <details class="more">
+                <summary>What is T3 Code?</summary>
+                <p>在手机上看自己电脑上 agent 的消息，还能同时用多家 agent（Claude Code、Codex 等）。</p>
+              </details>
             </div>
-            <div class="hw-spec">4× Alveo U280 (HBM2 460 GB/s) · 250 GB RAM (无 swap)</div>
-            <ul class="hw-notes">
-              <li><strong>内存红线：</strong>一次 Vitis/Vivado link 峰值约 <strong>30 GB</strong>，且无 swap！动手前先查 <code>free -h</code> 和 <code>df -h</code>，至少留 <strong>45 GB</strong> 余量，赶 deadline 时限制并发 link 数。</li>
-              <li><strong>过热事故警示：</strong>四卡并跑 10 分钟内曾飙至 80–82 °C 触发板卡掉线（需物理断电重启）。<strong>默认一次只加载一张卡</strong>，多卡短测务必做好温控并报备。</li>
-              <li><strong>频率冷知识：</strong>XRT 按 5 MHz 向下取整（如设 98 MHz 实跑 95 MHz），吞吐异常先核对实际时钟频率。</li>
-            </ul>
-          </div>
+          </li>
+          <li>
+            <div class="k"><a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noopener">CC Switch</a></div>
+            <div class="v"><p>管理和切换个人订阅与中转站的 Key。</p></div>
+          </li>
+          <li>
+            <div class="k"><a href="https://github.com/zedong-peng/zedong-skill/tree/main/zedong-html-slides" target="_blank" rel="noopener">PPT 模板</a></div>
+            <div class="v"><p>彭则栋的模板</p></div>
+          </li>
+        </ul>
+      </section>
 
-          <div class="hw-card" data-tags="group host">
-            <div class="hw-top">
-              <div>
-                <h4 class="hw-name">实验室闲置台式主机</h4>
-                <span class="badge b-amber" style="margin-top: 4px;">普通 Windows</span>
-              </div>
-              <span class="badge b-grey">按需问张弛学长</span>
-            </div>
-            <div class="hw-spec">普通台式 Windows 主机（无额外特殊算力卡 / 开发板）</div>
-            <ul class="hw-notes">
-              <li><strong>学长实话建议：</strong>就是普通台式 Windows 机，日常科研写代码、连服务器<strong>强烈建议直接用你自己的笔记本/主力电脑</strong>，环境干净顺手。</li>
-              <li>如果确实需要工位常驻台式机或临时 Windows 环境，直接联系<strong>张弛学长</strong>确认当下空闲机器。</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <section id="courses">
+        <h2>选课</h2>
+        <p><strong>学术英语可免修，直接登记 A-</strong>：CET-6 ≥ 500（听力 ≥ 150）、TOEFL ≥ 95、IELTS ≥ 6.5、GRE ≥ 310 等满足一项。</p>
 
-      <div id="hwEpccSection">
-        <h3 class="sec-title">二、EPCC 微信大群公共 GPU 资源池（6 节点 · 共 19 张 GPU）</h3>
-        <div class="callout callout-blue">
-          <strong>如何申请 EPCC 大群算力：</strong>① 请师兄师姐拉你进 <strong>EPCC 微信大群</strong> → ② 在群公告/群文件查<strong>校园网入口 IP</strong> 与对应管理员 → ③ 准备本机 SSH 公钥，私聊管理员开账户。下面端口号与群内入口 IP 配合使用即可。
-        </div>
-
-        <div class="table-wrap" style="margin-bottom: 22px;">
-          <div class="table-scroll">
-            <table class="g-table">
-              <thead>
-                <tr>
-                  <th style="width: 96px;">SSH 端口</th>
-                  <th>GPU 型号与卡数</th>
-                  <th>单卡 / 总显存</th>
-                  <th>推荐场景</th>
-                  <th>建议 SSH 别名</th>
-                </tr>
-              </thead>
+        <details class="more">
+          <summary>彭则栋 2024 年爬选课社区得到的课程统计</summary>
+          <div class="table courses">
+            <table>
+              <thead><tr><th>课程</th><th>评分</th><th>签到</th><th>考试</th><th>备注</th></tr></thead>
               <tbody>
-                <tr data-tags="epcc gpu">
-                  <td><code>8475</code></td>
-                  <td><strong>NVIDIA A40 × 4</strong></td>
-                  <td>48 GB / 共 192 GB</td>
-                  <td>大显存多卡训练、长上下文推理与微调</td>
-                  <td><code>epcc-a40-1</code></td>
-                </tr>
-                <tr data-tags="epcc gpu">
-                  <td><code>8481</code></td>
-                  <td><strong>NVIDIA A100 × 1</strong></td>
-                  <td>单卡 A100</td>
-                  <td>高精度单卡 Benchmark、论文标准基线对比</td>
-                  <td><code>epcc-a100</code></td>
-                </tr>
-                <tr data-tags="epcc gpu">
-                  <td><code>8491</code></td>
-                  <td><strong>NVIDIA A40 × 4</strong></td>
-                  <td>48 GB / 共 192 GB</td>
-                  <td>大显存多卡训练、多模态模型实验</td>
-                  <td><code>epcc-a40-2</code></td>
-                </tr>
-                <tr data-tags="epcc gpu">
-                  <td><code>8492</code></td>
-                  <td><strong>NVIDIA RTX 4090 × 2</strong></td>
-                  <td>24 GB / 共 48 GB</td>
-                  <td>单卡/双卡高吞吐推理、快速迭代验证</td>
-                  <td><code>epcc-4090</code></td>
-                </tr>
-                <tr data-tags="epcc gpu">
-                  <td><code>8493</code></td>
-                  <td><strong>NVIDIA RTX 6000 Ada × 4</strong></td>
-                  <td>48 GB / 共 192 GB</td>
-                  <td>旗舰级 Ada 架构大显存节点（FP8 / 高算力训推）</td>
-                  <td><code>epcc-ada-1</code></td>
-                </tr>
-                <tr data-tags="epcc gpu">
-                  <td><code>8494</code></td>
-                  <td><strong>NVIDIA RTX 6000 Ada × 4</strong></td>
-                  <td>48 GB / 共 192 GB</td>
-                  <td>旗舰级 Ada 架构大显存节点（FP8 / 高算力训推）</td>
-                  <td><code>epcc-ada-2</code></td>
-                </tr>
+                <tr><td>计算机系统安全分析</td><td>5.0</td><td>无</td><td>无</td><td>彭则栋修过（A），实验加报告不到 12 小时，适合计入 GPA。</td></tr>
+                <tr><td>计算机图形学</td><td>5.0</td><td>无</td><td>无</td><td>作业、实验（看录播自己做）加期末项目，期末项目有点难度。</td></tr>
+                <tr><td>密码算法与协议</td><td>5.0</td><td>无</td><td>无</td><td>两次课堂作业，交了就行；第 16 周随堂测试。</td></tr>
+                <tr><td>计算复杂性高级论题</td><td>5.0</td><td>无</td><td>无</td><td>通过制。</td></tr>
+                <tr><td>算法分析与理论</td><td>5.0</td><td>无</td><td>有</td><td>7 次大作业（30%，每次 7–10 题）+ 考试（70%）。</td></tr>
+                <tr><td>区块链技术</td><td>5.0</td><td>无</td><td>有</td><td>几次平时作业、小组论文阅读和闭卷考试。</td></tr>
+                <tr><td>计算复杂性</td><td>5.0</td><td>无</td><td>有</td><td>很难学。</td></tr>
+                <tr><td>大规模数据处理技术</td><td>4.5</td><td>无</td><td>有</td><td>平时 30% + 小作业 20% + 论文展示 30% + 期末 20%（判断选择题），任务量偏少。</td></tr>
+                <tr><td>金融服务计算</td><td>4.0</td><td>无</td><td>无</td><td>主要做一个小组项目，除最后报告基本不用出席，找个好组。</td></tr>
+                <tr><td>应用代数</td><td>4.0</td><td>—</td><td>—</td><td>难学。</td></tr>
+                <tr><td>图像处理与机器视觉</td><td>3.5</td><td>无</td><td>有</td><td>小测、论文加考试。</td></tr>
+                <tr><td>信息论与编码</td><td>3.0</td><td>有</td><td>有</td><td>任务多。</td></tr>
+                <tr><td>并行计算与并行算法</td><td>2.5</td><td>无</td><td>有</td><td>评价偏低，结合方向和当学期评课决定。</td></tr>
+                <tr><td>神经网络理论与应用</td><td>2.5</td><td>—</td><td>—</td><td></td></tr>
+                <tr><td>高级数据库技术</td><td>2.0</td><td>无</td><td>有</td><td>作业 30% + 期末笔试 70%。</td></tr>
+                <tr><td>IT 项目管理</td><td>2.0</td><td>—</td><td>—</td><td></td></tr>
+                <tr><td>类脑智能</td><td>1.0</td><td>—</td><td>—</td><td></td></tr>
+                <tr><td>从数据学习因果结构</td><td>1.0</td><td>—</td><td>—</td><td></td></tr>
+                <tr><td>博弈论及其互联网的应用</td><td>1.0</td><td>—</td><td>—</td><td></td></tr>
+                <tr><td>高级计算机系统结构</td><td>—</td><td>无</td><td>有</td><td>赵杰茹老师主讲（秋季），有论文阅读和考试。彭则栋修过（A-）。</td></tr>
+                <tr><td>移动智能感知与计算</td><td>—</td><td>无</td><td>无</td><td>春季课，以课堂展示和调研为主。彭则栋修过（A）。</td></tr>
+                <tr><td>智能芯片与系统</td><td>—</td><td>—</td><td>—</td><td>贴合 AI 芯片、硬件加速方向。彭则栋修过（A-）。</td></tr>
+                <tr><td>智能计算系统</td><td>—</td><td>—</td><td>—</td><td>考核是大作业：用现有 AI 框架搭一个系统。</td></tr>
+                <tr><td>开源软件技术与实践</td><td>—</td><td>—</td><td>—</td><td>开源项目工程实践。彭则栋修过（B）。</td></tr>
+                <tr><td>人工智能系统与优化</td><td>—</td><td>有</td><td>有</td><td>作业 40% + 项目 50% + 出勤 10%。</td></tr>
+                <tr><td>互联网信息搜索与挖掘</td><td>—</td><td>有</td><td>无</td><td>随堂测验 30% + 作业 40% + 项目 30%。</td></tr>
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
+          <p class="note">暂无评价：基因组学之大数据学习、计算机网络、并行理论、大数据算法设计与分析、程序语言理论、可证明安全理论、强化学习理论与算法、新型存内计算架构、面向科学领域的智能算法、计算机动画设计与数据可视化、高级物联网理论与技术。</p>
+          <p class="note">评分满分 5 分。开课和考核每年会变，以选课社区为准。</p>
+        </details>
+      </section>
 
-      <h3 class="sec-title">三、校园网 IP 怎么连？+ 一键生成 <code>~/.ssh/config</code></h3>
-      <div class="callout callout-green">
-        <strong>三句话搞懂连接方式：</strong><br>
-        1. <strong>连网前提：</strong>人在学校连 <strong>SJTU 校园网</strong>可直接连；人在<strong>校外</strong>必须先打开 <strong>SJTU VPN</strong>（在 <a href="https://net.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">net.sjtu.edu.cn</a> 用 jAccount 配置）。<br>
-        2. <strong>连接原理：</strong>大群服务器共用同一个校园网网关 IP，通过不同 <code>-p 端口号</code> 转发到不同机器，命令行格式为 <code>ssh -p 8493 你的用户名@网关IP</code>。<br>
-        3. <strong>懒人最佳实践：</strong>把下面生成的配置粘贴进本机 <code>~/.ssh/config</code>，之后在终端或 VS Code Remote-SSH 里直接输 <code>ssh epcc-ada-1</code> 就能秒连（如果想校外免开 SJTU VPN，进阶玩法是在自己的账号下配一套个人用户态 <strong>Tailscale</strong>）。
-      </div>
+      <section id="links">
+        <h2>常用网站</h2>
+        <ul class="rows">
+          <li><div class="k"><a href="https://course.sjtu.plus/" target="_blank" rel="noopener">选课社区</a></div><div class="v"><p>评课、给分、作业量</p></div></li>
+          <li><div class="k"><a href="https://latex.sjtu.edu.cn/project" target="_blank" rel="noopener">交大 LaTeX</a></div><div class="v"><p>校内 Overleaf</p></div></li>
+          <li><div class="k"><a href="https://software.sjtu.edu.cn/List/rjlb" target="_blank" rel="noopener">正版软件</a></div><div class="v"><p>MATLAB、Office 等</p></div></li>
+          <li><div class="k"><a href="https://vi.sjtu.edu.cn/" target="_blank" rel="noopener">交大 VI</a></div><div class="v"><p>校徽、PPT 模板</p></div></li>
+          <li><div class="k"><a href="https://share.dyweb.sjtu.cn/" target="_blank" rel="noopener">传承·交大</a></div><div class="v"><p>往届课程资料</p></div></li>
+        </ul>
+      </section>
 
-      <div class="ssh-builder">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <div>
-            <h4 style="margin:0;font-size:15.5px;">交互式 <code>~/.ssh/config</code> 生成器</h4>
-            <p style="margin:3px 0 0;font-size:12.5px;color:var(--ink-2);">填上你的用户名和群置顶拿到的入口 IP（<strong>纯本地浏览器拼接，绝不上传</strong>），一键复制贴进 <code>~/.ssh/config</code> 即可用。</p>
-          </div>
-          <span class="badge b-blue">含断线保活 + 连接复用 + FPGA 兼容算法</span>
-        </div>
+    </article>
+  </div>
+</main>
 
-        <div class="ssh-form">
-          <div class="field">
-            <label for="sshUser">你的服务器用户名</label>
-            <input id="sshUser" type="text" value="your_name" placeholder="例如 zdpeng">
-          </div>
-          <div class="field">
-            <label for="sshIp">校园网入口 IP（看群置顶）</label>
-            <input id="sshIp" type="text" value="<从微信群置顶填入IP>" placeholder="填入微信群置顶的入口 IP">
-          </div>
-          <div class="field">
-            <label for="sshPort4090">本组 4×4090 端口（选填）</label>
-            <input id="sshPort4090" type="text" value="" placeholder="问张弛学长确认">
-          </div>
-          <div class="field">
-            <label for="sshPortFpga">本组 4×U280 端口（选填）</label>
-            <input id="sshPortFpga" type="text" value="" placeholder="问张弛学长确认">
-          </div>
-        </div>
-
-        <div class="code-box">
-          <div class="code-head">
-            <span>~/.ssh/config · 贴入后直接 ssh epcc-ada-1 或 VS Code Remote-SSH 选择别名</span>
-            <button class="copy-btn" type="button" id="copySshConfigBtn">复制配置</button>
-          </div>
-          <pre id="sshConfigPreview" class="code-pre"></pre>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h4 style="margin: 0 0 6px; font-size: 15px;">Step 1 · 本机生成 SSH 密钥（免密登录）</h4>
-          <p style="margin: 0 0 10px; font-size: 13px; color: var(--ink-2);">
-            检查本机 <code>~/.ssh/</code> 是否已有 <code>id_ed25519.pub</code> 或 <code>id_rsa.pub</code>；没有就执行下面命令，把 <code>.pub</code> 公钥发给管理员（<strong>切勿发私钥！</strong>）。
-          </p>
-          <div class="code-box">
-            <div class="code-head">
-              <span>terminal · macOS / Linux / Windows PowerShell</span>
-              <button class="copy-btn" type="button" data-copy="ssh-keygen -t ed25519 -C &quot;your_name@sjtu.edu.cn&quot;&#10;cat ~/.ssh/id_ed25519.pub">复制命令</button>
-            </div>
-            <pre class="code-pre">ssh-keygen -t ed25519 -C "your_name@sjtu.edu.cn"
-cat ~/.ssh/id_ed25519.pub</pre>
-          </div>
-          <p style="margin: 8px 0 0; font-size: 12px; color: var(--ink-3);">
-            若老旧机器不认 ed25519，改用 <code>ssh-keygen -t rsa -b 4096 -N ""</code> 后查看 <code>~/.ssh/id_rsa.pub</code>。
-          </p>
-        </div>
-
-        <div class="card">
-          <h4 style="margin: 0 0 6px; font-size: 15px;">Step 2 · 找管理员 / 张弛学长开户话术模板</h4>
-          <p style="margin: 0 0 10px; font-size: 13px; color: var(--ink-2);">
-            一次把姓名、导师、目标机器/端口和公钥发齐，省去来回沟通，管理员几分钟就能配好 <code>authorized_keys</code>。
-          </p>
-          <div class="code-box">
-            <div class="code-head">
-              <span>wechat · 开户申请模板</span>
-              <button class="copy-btn" type="button" data-copy="学长你好！我是赵杰茹老师组的新同学【你的姓名】，想申请开通【目标机器及端口，如 EPCC 8493 (Ada6000×4) / 本组 4090 / U280】账户，期望用户名【your_id】，以下是我的 SSH 公钥，麻烦有空帮忙开一下，谢谢！&#10;&#10;ssh-ed25519 AAAA... your_name@sjtu.edu.cn">复制模板</button>
-            </div>
-            <pre class="code-pre">学长你好！我是赵杰茹老师组的新同学【你的姓名】，
-想申请开通【目标机器/端口，如 EPCC 8493 / 本组 4090】账户，
-期望用户名【your_id】，以下是我的 SSH 公钥，麻烦帮忙开一下，谢谢！
-
-ssh-ed25519 AAAA... your_name@sjtu.edu.cn</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: COURSES & RECOMMENDATIONS ==================== -->
-    <section id="view-courses" class="view">
-      <div class="view-head">
-        <div>
-          <h2>研究生选课攻略 &amp; 学长推荐表</h2>
-          <p>整合交大电院研究生官方选课规则、<strong>SJTU 选课社区</strong>口碑，以及学长实修和整理的 30+ 门计算机学院研究生课程清单。</p>
-        </div>
-      </div>
-
-      <div class="bm-grid-4" style="margin-bottom: 18px;">
-        <a class="bm-card" href="https://yjs.sjtu.edu.cn" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>1. 研究生应用管理平台</span><span>↗</span></div>
-          <div class="bm-host">yjs.sjtu.edu.cn</div>
-          <div class="bm-desc">看培养方案、制定/修改个人培养计划、评教、查成绩</div>
-        </a>
-        <a class="bm-card" href="https://yjsxk.sjtu.edu.cn" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>2. 研究生选课快速通道</span><span>↗</span></div>
-          <div class="bm-host">yjsxk.sjtu.edu.cn</div>
-          <div class="bm-desc">实际选教学班、退课、去「我的课表」确认选上</div>
-        </a>
-        <a class="bm-card" href="http://yjs.sjtu.edu.cn/gsapp/sys/kcapcxykfwappsjtu/*default/index.do#/kcapcx" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>3. 提前查开课时间表</span><span>↗</span></div>
-          <div class="bm-host">yjs.sjtu.edu.cn · 开课查询</div>
-          <div class="bm-desc">选课系统开放前提前查开课学期、节次与校区</div>
-        </a>
-        <a class="bm-card" href="https://course.sjtu.plus/" target="_blank" rel="noopener noreferrer" style="border-color: #c2dbff; background: #f7faff;">
-          <div class="bm-title"><span>4. SJTU 选课社区（必看）</span><span>↗</span></div>
-          <div class="bm-host">course.sjtu.plus</div>
-          <div class="bm-desc">查真实给分、点名、作业量；可配「选课助手+」油猴脚本</div>
-        </a>
-      </div>
-
-      <h3 class="sec-title">6 条选课保命铁律（别等踩坑才看）</h3>
-      <div class="grid-3" style="margin-bottom: 22px;">
-        <div class="callout callout-blue" style="margin: 0;">
-          <strong>① 加进培养计划 ≠ 选上</strong><br>
-          先在 <code>yjs.sjtu.edu.cn</code> 制定培养计划，再进 <code>yjsxk.sjtu.edu.cn</code> 选教学班，最后看「我的课表」才算数。新生「草稿」状态就能先选课，开学第 2 周结束前提交导师审核。
-        </div>
-        <div class="callout callout-red" style="margin: 0;">
-          <strong>② 研究生无中期退课！</strong><br>
-          开学两周选课窗口关了就不能退课，也不能改「是否计入 GPA」。培养计划里<strong>千万别多塞不需要的课</strong>；计划外课程挂科也会影响开题和毕业。
-        </div>
-        <div class="callout callout-green" style="margin: 0;">
-          <strong>③ 学术英语能免修就免修</strong><br>
-          CET-6 ≥ 500（听力 ≥ 150）、TOEFL ≥ 95、IELTS ≥ 6.5、GRE ≥ 310 等满足一项，开学第一时间申请免修免考，<strong>直接登记 A-</strong>，省出一整个学期时间。
-        </div>
-        <div class="callout callout-amber" style="margin: 0;">
-          <strong>④ GPA 源课程巧设「是/否」</strong><br>
-          能自由切换的课程，优先把稳拿高分/低投入课设为计入 GPA（如《计算机系统安全分析》）；方案外计划内最多选 2 门且不计 GPA。
-        </div>
-        <div class="callout callout-blue" style="margin: 0;">
-          <strong>⑤ 两门易忘必修环节别拖</strong><br>
-          计算机系(033) <code>GE6012</code> 学术报告研讨会（硕士 6 场 / 博士 10 场，线上可截图）与 <code>GE6003</code> 实验室安全教育（Canvas 报告 + 在线考试），尽早清掉。
-        </div>
-        <div class="callout callout-amber" style="margin: 0;">
-          <strong>⑥ 期末先评教 + 别误选致远班</strong><br>
-          每学期末未完成「在线评教」将无法修改下学期培养计划。另外 <code>MATH6005H</code> / <code>MATH6015H</code> / <code>MARX6003H</code> 为致远荣誉课，普通同学勿选。
-        </div>
-      </div>
-
-      <h3 class="sec-title">计算机学院研究生选课推荐表（可筛选 / 搜索）</h3>
-      <div class="course-toolbar">
-        <div class="chip-row" id="courseFilters" style="margin: 0;">
-          <button class="chip active" data-cf="all">全部课程</button>
-          <button class="chip" data-cf="l1">⭐ Level 1 强推</button>
-          <button class="chip" data-cf="taken">🧑‍💻 学长亲测实修</button>
-          <button class="chip" data-cf="noexam">✅ 无考试</button>
-          <button class="chip" data-cf="nosign">😌 无签到</button>
-          <button class="chip" data-cf="warn">⚠️ 评分偏低/慎选</button>
-        </div>
-        <input id="courseSearch" class="course-search" type="search" placeholder="筛选课程名、考核方式、大作业...">
-      </div>
-
-      <div class="table-wrap">
-        <div class="table-scroll">
-          <table class="g-table">
-            <thead>
-              <tr>
-                <th style="min-width: 190px;">课程名称</th>
-                <th style="width: 86px;">社区评分</th>
-                <th style="width: 84px;">签到</th>
-                <th style="width: 84px;">考试</th>
-                <th>考核方式与学长实测建议</th>
-              </tr>
-            </thead>
-            <tbody id="courseTbody"></tbody>
-          </table>
-        </div>
-      </div>
-      <p style="margin: 10px 0 0; font-size: 12px; color: var(--ink-3);">
-        注：课程开设学期、任课老师与考核方式可能随学年调整，选课前请务必结合 <a href="https://course.sjtu.plus/" target="_blank" rel="noopener noreferrer">course.sjtu.plus</a> 最新评课与当学期大纲二次核对；硕士建议第 1 学年修完绝大部分学分，把研二留给科研与实习。
-      </p>
-    </section>
-
-    <!-- ==================== VIEW 5: RESEARCH & MILESTONES ==================== -->
-    <section id="view-research" class="view">
-      <div class="view-head">
-        <div>
-          <h2>科研日常、培养时间线与毕业要求</h2>
-          <p>把三年/两年半的硬节点装在心里，平时专注推进研究，到了节点不慌张。</p>
-        </div>
-      </div>
-
-      <h3 class="sec-title">硕士培养关键节点（以 2.5 / 3 年全日制为例）</h3>
-      <div class="timeline">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <div class="step-time">第 1 学年（研一）</div>
-          <h4>修完课程 + 跑通研究线</h4>
-          <p>尽量在第一学年修完绝大部分学分；确定研究方向，熟悉组内 4090 / U280 / EPCC 集群，复现基线并进入每周汇报节奏。</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <div class="step-time">第 3 学期（11 月初）</div>
-          <h4>开题报告</h4>
-          <p>前提是修满培养方案学分且 GPA 达标；在「交我办 → 研究生」提交。首次未通过下学期二次开题，两次未通过将被退学。</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <div class="step-time">第 4 学期（6 月初）</div>
-          <h4>学位论文中期检查</h4>
-          <p>开题通过后推进，在「交我办 → 研究生」提交阶段性进展与实验成果；专硕同期按要求落实专业实践（<code>GE8001</code>）。</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">4</div>
-          <div class="step-time">每年 3 / 6 / 9 / 12 月</div>
-          <h4>盲审、答辩与离校</h4>
-          <p>满足学术成果要求后上传盲审 PDF（最多查重 3 次，题目需与开题或变更后一致），答辩通过后走 <code>lixiao.sjtu.edu.cn</code> 离校流程。</p>
-        </div>
-      </div>
-
-      <h3 class="sec-title">计算机学院研究生毕业学术成果要求（2022 级及以后参考）</h3>
-      <div class="grid-3" style="margin-bottom: 20px;">
-        <div class="card">
-          <span class="badge b-blue" style="margin-bottom: 8px;">全日制专硕（电子信息 / 计算机技术）</span>
-          <p style="margin: 0; font-size: 13px; color: var(--ink-2);">
-            满足以下<strong>任一项</strong>即可：<br>
-            1) 以上海交大为第一完成单位申请<strong>国家发明专利 1 项</strong>（需有申请号和导师署名，1 项专利限 1 人用）；<br>
-            2) 达到同年级学硕发表论文要求。
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge b-green" style="margin-bottom: 8px;">学术型硕士（计算机科学与技术）</span>
-          <p style="margin: 0; font-size: 13px; color: var(--ink-2);">
-            以上海交大为第一单位、本人第一作者（导师一作本人二作计 1/2 篇），发表或录用 <strong>1 篇</strong>：SCIE 期刊 / CCF 推荐国际会议或期刊 / CCF《计算领域高质量科技期刊分级目录》T1 期刊。
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge b-purple" style="margin-bottom: 8px;">学术博士（计算机科学与技术）</span>
-          <p style="margin: 0; font-size: 13px; color: var(--ink-2);">
-            至少 1 篇一作，满足其一：CCF-B 及以上 2 篇；或 CCF-A 1 篇 + CCF-C/T1 1 篇；或 CCF-B 1 篇 + CCF-C/T1 期刊 2 篇。<br>
-            <span style="color: var(--g-red);">注：2023.03.08 后投稿的 Findings / Short / Workshop 不按主会认定。</span>
-          </p>
-        </div>
-      </div>
-
-      <h3 class="sec-title">ZLab 科研工作流习惯（学长实操建议）</h3>
-      <div class="grid-2">
-        <div class="card">
-          <h4 style="margin: 0 0 8px; font-size: 15px;">每周汇报怎么准备更高效</h4>
-          <ul class="meta-list">
-            <li><strong>按周归档：</strong>建议建一个周报仓库，按 <code>YYYY-MM-DD-topic/</code> 存每周 slides、实验数据图和会议纪要，代码放各自项目 Git 仓库。</li>
-            <li><strong>先讲结论与证据：</strong>直奔主题——「上周假设 → 本周实验数字/Profiling 瓶颈 → 下周最小验证计划」，避免只念流水账。</li>
-            <li><strong>图表规范：</strong>LaTeX Beamer 或 HTML/PPT 均可，画实验图务必标清硬件型号、基线版本与测量口径。</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h4 style="margin: 0 0 8px; font-size: 15px;">远程开发与工具链推荐</h4>
-          <ul class="meta-list">
-            <li><strong>主力机 + 远程服务器：</strong>推荐用自己的主力电脑配 <code>~/.ssh/config</code> + VS Code Remote-SSH + <code>tmux</code>（防断网丢任务），校外配 SJTU VPN 或个人 Tailscale。</li>
-            <li><strong>论文与文献：</strong>交大免费校内 Overleaf（<code>latex.sjtu.edu.cn</code>），文献管理推荐 Zotero，答辩校徽与 PPT 模板去 <code>vi.sjtu.edu.cn</code>。</li>
-            <li><strong>善用 Coding Agent：</strong>把跑实验、写脚本、整理日志标准化，把精力留在真正关键的系统设计与瓶颈定位上。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 6: SJTU BOOKMARKS ==================== -->
-    <section id="view-links" class="view">
-      <div class="view-head">
-        <div>
-          <h2>交大 &amp; EPCC 常用网站导航</h2>
-          <p>新生最常问「那个网站网址是多少」的合集，建议直接把本页加入浏览器书签。</p>
-        </div>
-      </div>
-
-      <h3 class="sec-title">实验室与学术主页</h3>
-      <div class="bm-grid" style="margin-bottom: 20px;">
-        <a class="bm-card" href="http://epcc.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>EPCC 实验室官网</span><span>↗</span></div>
-          <div class="bm-host">epcc.sjtu.edu.cn</div>
-          <div class="bm-desc">新兴并行计算研究中心主页、新闻、论文与教师目录</div>
-        </a>
-        <a class="bm-card" href="https://zjru.github.io/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>赵杰茹老师个人主页</span><span>↗</span></div>
-          <div class="bm-host">zjru.github.io</div>
-          <div class="bm-desc">研究课题、发表论文、教学课程与最新招生信息</div>
-        </a>
-        <a class="bm-card" href="https://cs.sjtu.edu.cn/~guo-my/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>过敏意教授个人主页</span><span>↗</span></div>
-          <div class="bm-host">cs.sjtu.edu.cn/~guo-my/</div>
-          <div class="bm-desc">EPCC 中心负责人主页与团队历史成果</div>
-        </a>
-      </div>
-
-      <h3 class="sec-title">选课、学习与研究生教务</h3>
-      <div class="bm-grid" style="margin-bottom: 20px;">
-        <a class="bm-card" href="https://yjs.sjtu.edu.cn" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>研究生应用管理平台</span><span>↗</span></div>
-          <div class="bm-host">yjs.sjtu.edu.cn</div>
-          <div class="bm-desc">培养计划制定、成绩单、在线评教与基本信息维护</div>
-        </a>
-        <a class="bm-card" href="https://yjsxk.sjtu.edu.cn" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>研究生选课快速通道</span><span>↗</span></div>
-          <div class="bm-host">yjsxk.sjtu.edu.cn</div>
-          <div class="bm-desc">选课、退课、查看个人课表</div>
-        </a>
-        <a class="bm-card" href="https://course.sjtu.plus/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>SJTU 选课社区</span><span>↗</span></div>
-          <div class="bm-host">course.sjtu.plus</div>
-          <div class="bm-desc">往届课程真实评分、给分与避坑评价</div>
-        </a>
-        <a class="bm-card" href="https://oc.sjtu.edu.cn" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>Canvas 在线教学平台</span><span>↗</span></div>
-          <div class="bm-host">oc.sjtu.edu.cn</div>
-          <div class="bm-desc">课件下载、作业提交、实验室安全教育课程通知</div>
-        </a>
-        <a class="bm-card" href="https://my.sjtu.edu.cn" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>我的数字交大 / 交我办</span><span>↗</span></div>
-          <div class="bm-host">my.sjtu.edu.cn</div>
-          <div class="bm-desc">报到注册、电子成绩单、开题/中期/缓考等全流程办理</div>
-        </a>
-        <a class="bm-card" href="https://www.seiee.sjtu.edu.cn/yjspy.html" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>电院研究生培养专栏</span><span>↗</span></div>
-          <div class="bm-host">seiee.sjtu.edu.cn/yjspy.html</div>
-          <div class="bm-desc">培养方案、答辩细则、教务与学位秘书联系方式</div>
-        </a>
-      </div>
-
-      <h3 class="sec-title">科研工具与校内福利</h3>
-      <div class="bm-grid">
-        <a class="bm-card" href="https://latex.sjtu.edu.cn/project" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>交大 LaTeX（校内 Overleaf）</span><span>↗</span></div>
-          <div class="bm-host">latex.sjtu.edu.cn</div>
-          <div class="bm-desc">免翻墙多人协作写论文、学位论文模板直接编译</div>
-        </a>
-        <a class="bm-card" href="https://software.sjtu.edu.cn/List/rjlb" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>交大正版软件中心</span><span>↗</span></div>
-          <div class="bm-host">software.sjtu.edu.cn</div>
-          <div class="bm-desc">MATLAB、Office、Windows、Adobe 等校内正版授权</div>
-        </a>
-        <a class="bm-card" href="https://net.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>网络信息中心（VPN / jAccount）</span><span>↗</span></div>
-          <div class="bm-host">net.sjtu.edu.cn</div>
-          <div class="bm-desc">校园网、校外 VPN 接入、邮箱与云盘服务</div>
-        </a>
-        <a class="bm-card" href="https://vi.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>交大视觉形象系统 (VI)</span><span>↗</span></div>
-          <div class="bm-host">vi.sjtu.edu.cn</div>
-          <div class="bm-desc">官方校徽矢量图、答辩与组会 PPT 模板</div>
-        </a>
-        <a class="bm-card" href="https://share.dyweb.sjtu.cn/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>传承·交大</span><span>↗</span></div>
-          <div class="bm-host">share.dyweb.sjtu.cn</div>
-          <div class="bm-desc">往届学长学姐整理的课程笔记与复习资料</div>
-        </a>
-        <a class="bm-card" href="https://notes.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">
-          <div class="bm-title"><span>水源文档 &amp; 图书馆</span><span>↗</span></div>
-          <div class="bm-host">notes.sjtu.edu.cn</div>
-          <div class="bm-desc">校内多人 Markdown 协作；论文检索访问 lib.sjtu.edu.cn</div>
-        </a>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="col foot small">
+  <p>单文件静态页，改 <code>index.html</code> 即可。IP 和微信号不上页面，到群里获取。</p>
+</footer>
 
 <script>
 (function () {
-  var STORAGE_KEY = "zlab_onboarding_v1_checked";
-
-  var PHASES = [
-    {
-      id: "day1",
-      title: "Day 1 · 报到入组与认门",
-      sub: "先把人、群、工位和学籍基础信息全部对上",
-      color: "#1a73e8",
-      items: [
-        {
-          id: "c1",
-          title: "开通 jAccount 并在「交我办」完成线上报到注册",
-          desc: "新生须按时完成报到与缴费；无正当理由逾期两周未注册或未请假会触发退学流程。",
-          actionLabel: "交我办 ↗",
-          actionUrl: "https://my.sjtu.edu.cn"
-        },
-        {
-          id: "c2",
-          title: "加入 EPCC 微信大群 & 赵老师课题组群，联系张弛学长",
-          desc: "EPCC 公共 19 卡算力在大群找管理员开户；本组 4×4090 / 4×U280 与组内资料直接联系张弛学长。",
-          actionLabel: "看联系人",
-          actionNav: "people"
-        },
-        {
-          id: "c3",
-          title: "认准两栋楼：软件大楼 2 楼工位 & 电院群楼 3-529",
-          desc: "学生工位在软件大楼（软件学院）2 楼（IPADS 3401 楼下）；赵老师办公室在电院群楼 3-529，过老师在 3-415。",
-          actionLabel: "看坐标",
-          actionNav: "people"
-        },
-        {
-          id: "c4",
-          title: "入学两周内完善研究生系统个人基本信息",
-          desc: "登录 yjs.sjtu.edu.cn 核对手机号与常用邮箱，避免错过开题、安全教育与学术报告通知。",
-          actionLabel: "研究生平台 ↗",
-          actionUrl: "https://yjs.sjtu.edu.cn"
-        }
-      ]
-    },
-    {
-      id: "week1",
-      title: "Week 1 · 算力接入与 SSH 远程环境",
-      sub: "生成 SSH 密钥、配好校园网 VPN + ~/.ssh/config，并牢记硬件红线",
-      color: "#1e8e3e",
-      items: [
-        {
-          id: "c5",
-          title: "在本机生成 SSH 密钥对（ed25519 / rsa-4096）",
-          desc: "只把 .pub 公钥发给管理员，千万不要把私钥发到群里或提交进 Git。",
-          actionLabel: "复制命令",
-          actionNav: "compute"
-        },
-        {
-          id: "c6",
-          title: "申请本组服务器（4×4090 / 4×U280）账号",
-          desc: "联系张弛学长开户；实验室闲置主机为普通 Windows 台式机，日常建议直接用自己电脑连服务器。",
-          actionLabel: "看本组硬件",
-          actionNav: "compute"
-        },
-        {
-          id: "c7",
-          title: "在 EPCC 微信大群按需申请 19 卡公共 GPU 账户",
-          desc: "涵盖 8475/8491 (A40×4)、8481 (A100×1)、8492 (4090×2)、8493/8494 (Ada6000×4)，配群内入口 IP 使用。",
-          actionLabel: "配 SSH",
-          actionNav: "compute"
-        },
-        {
-          id: "c8",
-          title: "通读 U280 温控/内存红线与 4090 排卡规范",
-          desc: "U280 250GB 无 swap 且四卡并跑易过热掉线（默认单卡）；4090 绝不碰他人进程，跑完及时清盘。",
-          actionLabel: "读红线",
-          actionNav: "compute"
-        }
-      ]
-    },
-    {
-      id: "courses",
-      title: "选课季 · 培养计划与避坑",
-      sub: "先查评课、巧设 GPA、能免修就免修，研一修完绝大部分学分",
-      color: "#f9ab00",
-      items: [
-        {
-          id: "c9",
-          title: "核对培养方案，结合选课社区与学长推荐表选课",
-          desc: "先看推荐表和 course.sjtu.plus，在 yjs.sjtu.edu.cn 制定培养计划，再去 yjsxk.sjtu.edu.cn 选班。",
-          actionLabel: "看选课推荐",
-          actionNav: "courses"
-        },
-        {
-          id: "c10",
-          title: "检查《学术英语》免修资格并第一时间提交申请",
-          desc: "CET-6 ≥ 500（听力 ≥ 150）、TOEFL ≥ 95、IELTS ≥ 6.5 等达标即可免修免考直接拿 A-，通道截止很早！",
-          actionLabel: "看免修条件",
-          actionNav: "courses"
-        },
-        {
-          id: "c11",
-          title: "合理勾选 GPA 源课程，并在第 2 周结束前提交导师审核",
-          desc: "研究生没有中期退课！选课窗口关了就锁死，别往培养计划里放多余课程。",
-          actionLabel: "看 6 条铁律",
-          actionNav: "courses"
-        },
-        {
-          id: "c12",
-          title: "提前规划 GE6012（学术报告）与 GE6003（实验室安全）",
-          desc: "计算机系硕士听满 6 场讲座（博士 10 场），安全教育在 Canvas 交报告并完成校级考试，切勿拖延。",
-          actionLabel: "看毕业节点",
-          actionNav: "research"
-        }
-      ]
-    }
-  ];
-
-  var COURSES = [
-    { name: "计算机系统安全分析", code: "CS7307 · 3学分", score: 5.0, sign: "无签到", exam: "无考试", l1: true, taken: "A", note: "强烈建议计入 GPA！学长亲测实际投入不到 12h（含实验+报告）拿 A/A-，性价比极高。" },
-    { name: "高级计算机系统结构", code: "CS7331 · 3学分", score: 4.5, sign: "无签到", exam: "有考试", l1: true, taken: "A-", note: "赵杰茹老师授课的核心专业课（秋季），含论文阅读与考试，EPCC / 体系结构方向强烈建议修读。" },
-    { name: "大规模数据处理技术", code: "专业基础课", score: 4.5, sign: "无签到", exam: "有考试", l1: true, taken: "", note: "30%平时 + 20%小作业 + 30%论文 pre + 20%期末（全判断/选择题）。任务量在 CS 研课中偏少，想拿不错分数很轻松。" },
-    { name: "计算机图形学", code: "CS7332 · 3学分", score: 5.0, sign: "无签到", exam: "无考试", l1: true, taken: "", note: "Assignment + 实验（可看录播自做）+ Final Project。平时作业可借助 AI 辅助，Final Project 略有一定难度。" },
-    { name: "金融服务计算", code: "CS7320 · 3学分", score: 4.0, sign: "无签到", exam: "无考试", l1: true, taken: "", note: "主要是完成一个小组 Project，除最终报告外基本可不出勤，核心是找个靠谱队伍。" },
-    { name: "移动智能感知与计算", code: "3学分", score: 4.5, sign: "无签到", exam: "无考试", l1: false, taken: "A", note: "学长春季亲测拿 A，以课堂汇报/Presentation 与主题调研为主，体验友好。" },
-    { name: "智能芯片与系统", code: "EST8723 · 2学分", score: 4.5, sign: "待确认", exam: "待确认", l1: false, taken: "A-", note: "专业前沿课，学长亲测 A-，与 AI 芯片/硬件加速方向高度贴合。" },
-    { name: "智能计算系统", code: "专业课", score: null, sign: "待确认", exam: "无考试", l1: true, taken: "", note: "考核方式为大作业：能使用现行 AI 框架完成系统构建与编写，适合系统方向同学。" },
-    { name: "开源软件技术与实践", code: "CS7354 · 3学分", score: null, sign: "无签到", exam: "无考试", l1: true, taken: "B", note: "偏开源项目工程实践，含中期与期末报告，无闭卷考试；想冲高分需把项目亮点做扎实。" },
-    { name: "基因组学之大数据学习", code: "专业课", score: null, sign: "待确认", exam: "待确认", l1: true, taken: "", note: "学长选课表 Level 1 候选之一，具体考核以当学期评课社区为准。" },
-    { name: "密码算法与协议", code: "专业课", score: 5.0, sign: "无签到", exam: "无考试", l1: false, taken: "", note: "两次课堂作业按时提交即可，第 16 周随堂测试，负担轻、口碑好。" },
-    { name: "计算复杂性高级论题", code: "专业课", score: 5.0, sign: "无签到", exam: "无考试", l1: false, taken: "", note: "理论研讨类课程，通过制（P）友好。" },
-    { name: "算法分析与理论", code: "专业课", score: 5.0, sign: "无签到", exam: "有考试", l1: false, taken: "", note: "硬核好课：7 次大作业（30%，每次 7–10 题）+ 期末考试（70%），覆盖分治/DP/摊还/随机/近似/NP/在线算法。" },
-    { name: "区块链技术", code: "专业课", score: 5.0, sign: "无签到", exam: "有考试", l1: false, taken: "", note: "几次平时作业 + 小组论文阅读 + 闭卷考试，口碑不错。" },
-    { name: "计算复杂性", code: "专业课", score: 5.0, sign: "无签到", exam: "有考试", l1: false, taken: "", note: "评价极高但非常难学，适合对理论计算机有浓厚兴趣的同学。" },
-    { name: "应用代数", code: "数学/基础", score: 4.0, sign: "待确认", exam: "待确认", l1: false, taken: "", note: "内容较难，按研究方向与培养方案需求选修。" },
-    { name: "图像处理与机器视觉", code: "专业课", score: 3.5, sign: "无签到", exam: "有考试", l1: false, taken: "", note: "小 Quiz + 论文阅读 + 期末考试，工作量中等。" },
-    { name: "人工智能系统与优化", code: "专业课", score: null, sign: "有签到", exam: "有考试", l1: false, taken: "", note: "Assignments 40% + Course Projects 50% + Attendance 10%，方向贴近 AI Infra 但注意考勤。" },
-    { name: "互联网信息搜索与挖掘", code: "专业课", score: null, sign: "有签到", exam: "无考试", l1: false, taken: "", note: "In-class quizzes 30% + Assignments 40% + Projects 30%，随堂测验需注意出勤。" },
-    { name: "信息论与编码", code: "专业课", score: 3.0, sign: "有签到", exam: "有考试", l1: false, taken: "", note: "平时任务较多，且既有签到又有考试，投入产出比一般。" },
-    { name: "并行计算与并行算法", code: "专业课", score: 2.5, sign: "无签到", exam: "有考试", l1: false, taken: "", warn: true, note: "社区评分偏低（2.5）、整体体验评价一般且有考试，建议结合培养方案与最新评课谨慎权衡。" },
-    { name: "神经网络理论与应用", code: "专业课", score: 2.5, sign: "待确认", exam: "待确认", l1: false, taken: "", warn: true, note: "社区评分偏低（2.5），选课前建议在 course.sjtu.plus 查看最新任课班次评价。" },
-    { name: "高级数据库技术", code: "专业课", score: 2.0, sign: "无签到", exam: "有考试", l1: false, taken: "", warn: true, note: "平时作业 30% + 期末笔试 70%，社区评分偏低（2.0），非数据库方向不优先推荐。" },
-    { name: "IT项目管理", code: "专业课", score: 2.0, sign: "待确认", exam: "待确认", l1: false, taken: "", warn: true, note: "社区评分偏低（2.0），一般不优先推荐。" },
-    { name: "类脑智能", code: "专业课", score: 1.0, sign: "待确认", exam: "待确认", l1: false, taken: "", warn: true, note: "社区评分 1.0，谨慎避坑。" },
-    { name: "从数据学习因果结构", code: "专业课", score: 1.0, sign: "待确认", exam: "待确认", l1: false, taken: "", warn: true, note: "社区评分 1.0，谨慎避坑。" },
-    { name: "博弈论及其互联网的应用", code: "专业课", score: 1.0, sign: "待确认", exam: "待确认", l1: false, taken: "", warn: true, note: "社区评分 1.0，谨慎避坑。" },
-    { name: "新型存内计算架构", code: "专业课", score: null, sign: "待确认", exam: "待确认", l1: false, taken: "", note: "体系结构/存内计算相关备选课，评课数据较少，建议查最新大纲。" },
-    { name: "强化学习理论与算法", code: "专业课", score: null, sign: "待确认", exam: "待确认", l1: false, taken: "", note: "RL 方向备选课，建议去选课社区查看最新开课教师与考核要求。" },
-    { name: "并行理论 / 大数据算法 / 程序语言理论等", code: "更多备选", score: null, sign: "待确认", exam: "待确认", l1: false, taken: "", note: "包括并行理论、大数据算法设计与分析、程序语言理论、可证明安全理论、面向科学领域的智能算法、计算机网络、计算机动画设计与数据可视化、高级物联网理论与技术，选前查 course.sjtu.plus。" }
-  ];
-
-  var SEARCH_INDEX = [
-    { title: "赵杰茹 副教授（课题组长）", sub: "电院群楼 3-529 · AI 编译优化、软硬件协同、KV Cache、具身智能、多模态推理", tag: "导师", nav: "people" },
-    { title: "过敏意 教授（EPCC 负责人 / 过老板）", sub: "电院群楼 3-415 · 欧洲科学院院士、IEEE Fellow", tag: "导师", nav: "people" },
-    { title: "张弛学长（组内资料与资源对接）", sub: "4×4090 / 4×U280 / 组内资料与工位事宜联系人", tag: "联系人", nav: "people" },
-    { title: "学生工位位置", sub: "软件大楼（软件学院）2 楼，IPADS 3401 室正楼下", tag: "坐标", nav: "people" },
-    { title: "4× RTX 4090 本组服务器", sub: "24GB×4 无 NVLink，共享只读 HF 缓存，联系张弛学长开户", tag: "算力", nav: "compute" },
-    { title: "4× AMD Alveo U280 FPGA 服务器", sub: "250GB RAM 无 swap，单次 link ~30GB，默认单卡防过热掉线", tag: "FPGA", nav: "compute" },
-    { title: "EPCC 公共 GPU 池（8475 / 8481 / 8491 / 8492 / 8493 / 8494）", sub: "A40×8 · Ada6000×8 · RTX 4090×2 · A100×1，共 19 卡，进大群找管理员开户", tag: "集群", nav: "compute" },
-    { title: "实验室闲置主机（普通 Windows 台式机）", sub: "普通台式 Windows，个人建议直接用自己主力电脑连服务器", tag: "硬件", nav: "compute" },
-    { title: "校园网 IP 怎么连 + ~/.ssh/config 一键生成器", sub: "校外开 SJTU VPN，填入群内入口 IP 自动生成完整 SSH 配置", tag: "SSH", nav: "compute" },
-    { title: "学术英语免修条件", sub: "CET-6 ≥ 500（听力 ≥ 150）、TOEFL ≥ 95、IELTS ≥ 6.5 直接拿 A-", tag: "选课", nav: "courses" },
-    { title: "GE6012 学术报告 & GE6003 安全教育", sub: "硕士听满 6 场 / 博士 10 场；安全教育 Canvas 报告 + 考试", tag: "必修", nav: "courses" },
-    { title: "开题、中期检查与毕业学术成果要求", sub: "第 3 学期开题、第 4 学期中期；专硕 1 专利或 1 论文，学硕 1 篇 CCF/SCIE", tag: "毕业", nav: "research" },
-    { title: "SJTU 选课社区 (course.sjtu.plus)", sub: "查给分、点名、作业量与避坑评价", tag: "导航", nav: "links" },
-    { title: "交大 LaTeX / 正版软件 / VPN / 传承交大", sub: "校内 Overleaf、正版 MATLAB/Office、往届资料库", tag: "导航", nav: "links" }
-  ];
-
-  COURSES.forEach(function (c) {
-    SEARCH_INDEX.push({
-      title: c.name + (c.l1 ? " ⭐" : ""),
-      sub: (c.score !== null ? "评分 " + c.score + " · " : "") + c.sign + " · " + c.exam + " · " + c.note,
-      tag: "课程",
-      nav: "courses",
-      courseQuery: c.name
-    });
-  });
-
-  function loadChecked() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function saveChecked(state) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) { /* ignore private mode */ }
-  }
-
-  var checkedState = loadChecked();
-  var totalItems = 0;
-  PHASES.forEach(function (p) { totalItems += p.items.length; });
-
-  function showToast(msg) {
-    var t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(function () { t.classList.remove("show"); }, 2200);
-  }
-
-  function copyText(txt, okMsg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { showToast(okMsg || "已复制到剪贴板"); });
-    } else {
+  /* 每个代码块右上角一个「复制」 */
+  function copy(text, btn) {
+    function done() { btn.textContent = "已复制"; setTimeout(function () { btn.textContent = "复制"; }, 1500); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
       var ta = document.createElement("textarea");
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
       document.body.removeChild(ta);
-      showToast(okMsg || "已复制到剪贴板");
     }
   }
-
-  function updateProgress() {
-    var done = 0;
-    PHASES.forEach(function (p) {
-      var pDone = 0;
-      p.items.forEach(function (it) {
-        if (checkedState[it.id]) {
-          done += 1;
-          pDone += 1;
-        }
-      });
-      var badge = document.getElementById("phase-count-" + p.id);
-      if (badge) {
-        badge.textContent = pDone + " / " + p.items.length;
-        if (pDone === p.items.length) { badge.classList.add("done"); } else { badge.classList.remove("done"); }
-      }
-    });
-    var pct = Math.round((done / totalItems) * 100);
-    var circ = 56.55;
-    document.getElementById("ringFg").setAttribute("stroke-dashoffset", String(circ - (circ * done) / totalItems));
-    document.getElementById("topProgressText").textContent = done + " / " + totalItems;
-    document.getElementById("railProgressBadge").textContent = done + "/" + totalItems;
-    document.getElementById("heroProgressBar").style.width = pct + "%";
-    document.getElementById("heroProgressLabel").textContent = "入组进度：" + pct + "%（" + done + " / " + totalItems + " 项已完成）";
-    var hint = document.getElementById("heroProgressHint");
-    if (done === 0) { hint.textContent = "先从 Day 1 开始逐项打勾"; }
-    else if (done < totalItems) { hint.textContent = "还差 " + (totalItems - done) + " 项就全部完成啦"; }
-    else { hint.textContent = "全部完成！欢迎正式开启 EPCC 科研生活"; }
-  }
-
-  function renderChecklist() {
-    var root = document.getElementById("checklistContainer");
-    root.innerHTML = "";
-    PHASES.forEach(function (phase) {
-      var card = document.createElement("div");
-      card.className = "phase-card";
-
-      var head = document.createElement("div");
-      head.className = "phase-head";
-      head.innerHTML =
-        '<div class="phase-head-left">' +
-          '<span class="phase-dot" style="background:' + phase.color + '"></span>' +
-          '<div><div class="phase-title">' + phase.title + '</div><div class="phase-sub">' + phase.sub + '</div></div>' +
-        '</div>' +
-        '<span class="phase-count" id="phase-count-' + phase.id + '">0 / ' + phase.items.length + '</span>';
-      card.appendChild(head);
-
-      var ul = document.createElement("ul");
-      ul.className = "check-list";
-      phase.items.forEach(function (item) {
-        var li = document.createElement("li");
-        li.className = "check-item" + (checkedState[item.id] ? " checked" : "");
-
-        var box = document.createElement("button");
-        box.type = "button";
-        box.className = "check-box";
-        box.setAttribute("aria-label", "标记完成：" + item.title);
-        box.innerHTML = checkedState[item.id] ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : "";
-
-        var body = document.createElement("div");
-        var title = document.createElement("div");
-        title.className = "ci-title";
-        title.textContent = item.title;
-        var desc = document.createElement("div");
-        desc.className = "ci-desc";
-        desc.textContent = item.desc;
-        body.appendChild(title);
-        body.appendChild(desc);
-
-        function toggle() {
-          checkedState[item.id] = !checkedState[item.id];
-          saveChecked(checkedState);
-          li.classList.toggle("checked", checkedState[item.id]);
-          box.innerHTML = checkedState[item.id] ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : "";
-          updateProgress();
-        }
-        box.addEventListener("click", toggle);
-        title.addEventListener("click", toggle);
-
-        var act;
-        if (item.actionUrl) {
-          act = document.createElement("a");
-          act.className = "ci-action";
-          act.href = item.actionUrl;
-          act.target = "_blank";
-          act.rel = "noopener noreferrer";
-          act.textContent = item.actionLabel;
-        } else {
-          act = document.createElement("button");
-          act.type = "button";
-          act.className = "ci-action";
-          act.textContent = item.actionLabel;
-          act.addEventListener("click", function () { switchView(item.actionNav); });
-        }
-
-        li.appendChild(box);
-        li.appendChild(body);
-        li.appendChild(act);
-        ul.appendChild(li);
-      });
-      card.appendChild(ul);
-      root.appendChild(card);
-    });
-    updateProgress();
-  }
-
-  /* Interactive SSH config builder */
-  function buildSshConfig() {
-    var user = (document.getElementById("sshUser").value || "your_name").trim();
-    var ip = (document.getElementById("sshIp").value || "<从微信群置顶填入IP>").trim();
-    var p4090 = (document.getElementById("sshPort4090").value || "").trim();
-    var pFpga = (document.getElementById("sshPortFpga").value || "").trim();
-
-    var lines = [
-      "# === EPCC / ZLab 校园网 SSH 配置（校外先开 SJTU VPN） ===",
-      "Host epcc-* zlab-*",
-      "  HostName " + ip,
-      "  User " + user,
-      "  ServerAliveInterval 60",
-      "  ServerAliveCountMax 3",
-      "  ControlMaster auto",
-      "  ControlPath ~/.ssh/cm-%r@%h:%p",
-      "  ControlPersist 10m",
-      "",
-      "# --- EPCC 微信大群公共 GPU 节点（按需保留已开户的机器） ---",
-      "Host epcc-a40-1",
-      "  Port 8475   # A40 x 4",
-      "Host epcc-a100",
-      "  Port 8481   # A100 x 1",
-      "Host epcc-a40-2",
-      "  Port 8491   # A40 x 4",
-      "Host epcc-4090",
-      "  Port 8492   # RTX 4090 x 2",
-      "Host epcc-ada-1",
-      "  Port 8493   # RTX 6000 Ada x 4",
-      "Host epcc-ada-2",
-      "  Port 8494   # RTX 6000 Ada x 4"
-    ];
-
-    if (p4090) {
-      lines.push("", "# --- 赵老师组自有 4x RTX 4090 ---", "Host zlab-4090", "  Port " + p4090);
-    }
-    if (pFpga) {
-      lines.push(
-        "",
-        "# --- 赵老师组自有 4x Alveo U280 FPGA（含老版 SSH 算法兼容） ---",
-        "Host zlab-fpga",
-        "  Port " + pFpga,
-        "  KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group14-sha256",
-        "  HostKeyAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,ssh-rsa"
-      );
-    }
-
-    var text = lines.join("\n");
-    document.getElementById("sshConfigPreview").textContent = text;
-    return text;
-  }
-
-  ["sshUser", "sshIp", "sshPort4090", "sshPortFpga"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) { el.addEventListener("input", buildSshConfig); }
-  });
-  var copySshBtn = document.getElementById("copySshConfigBtn");
-  if (copySshBtn) {
-    copySshBtn.addEventListener("click", function () {
-      copyText(buildSshConfig(), "已复制 ~/.ssh/config 配置");
-    });
-  }
-
-  /* View switching with URL hash support */
-  var VALID_VIEWS = ["overview", "people", "compute", "courses", "research", "links"];
-  function switchView(name, pushHash) {
-    if (VALID_VIEWS.indexOf(name) === -1) { name = "overview"; }
-    VALID_VIEWS.forEach(function (v) {
-      var el = document.getElementById("view-" + v);
-      if (el) { el.classList.toggle("active", v === name); }
-    });
-    document.querySelectorAll("[data-nav]").forEach(function (btn) {
-      if (btn.classList.contains("rail-btn") || btn.classList.contains("m-tab")) {
-        btn.classList.toggle("active", btn.getAttribute("data-nav") === name);
-      }
-    });
-    if (pushHash !== false && history.replaceState) {
-      history.replaceState(null, "", "#" + name);
-    }
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
-  document.querySelectorAll("[data-nav]").forEach(function (el) {
-    el.addEventListener("click", function (e) {
-      var target = el.getAttribute("data-nav");
-      if (target) {
-        e.preventDefault();
-        switchView(target);
-      }
-    });
+  document.querySelectorAll(".prose pre").forEach(function (pre) {
+    var wrap = document.createElement("div");
+    wrap.className = "pre-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "copy"; btn.textContent = "复制";
+    btn.addEventListener("click", function () { copy(pre.textContent, btn); });
+    wrap.appendChild(btn);
   });
 
-  window.addEventListener("hashchange", function () {
-    var h = (location.hash || "").replace(/^#/, "");
-    if (VALID_VIEWS.indexOf(h) !== -1) { switchView(h, false); }
+  /* 目录：宽屏常开在左侧；窄屏收成一条，显示当前一节，点了就收起 */
+  var details = document.querySelector(".toc details");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc li a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var wide = window.matchMedia("(min-width: 1280px)");
+  function setOpen() { details.open = wide.matches; }
+  setOpen();
+  if (wide.addEventListener) wide.addEventListener("change", setOpen); else wide.addListener(setOpen);
+  links.forEach(function (a) {
+    a.addEventListener("click", function () { if (!wide.matches) details.open = false; });
   });
-
-  /* Reset checklist */
-  var resetLink = document.getElementById("resetProgressLink");
-  if (resetLink) {
-    resetLink.addEventListener("click", function (e) {
-      e.preventDefault();
-      checkedState = {};
-      saveChecked(checkedState);
-      renderChecklist();
-      showToast("已重置本地入组打卡进度");
+  var num = document.querySelector(".toc-n"), title = document.querySelector(".toc-t");
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var cur = -1, y = window.innerHeight * 0.3;
+    sections.forEach(function (s, i) { if (s.getBoundingClientRect().top <= y) cur = i; });
+    links.forEach(function (a, i) {
+      if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
+    num.textContent = cur >= 0 ? String(cur + 1).padStart(2, "0") : "";
+    title.textContent = cur >= 0 ? links[cur].textContent : "目录";
   }
-
-  /* Compute filters */
-  document.querySelectorAll("#hwFilters .chip").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var f = btn.getAttribute("data-hw");
-      document.querySelectorAll("#hwFilters .chip").forEach(function (c) { c.classList.toggle("active", c === btn); });
-      var groupVisible = 0;
-      document.querySelectorAll("#hwGroupSection .hw-card").forEach(function (card) {
-        var tags = card.getAttribute("data-tags") || "";
-        var ok = f === "all" || tags.indexOf(f) !== -1;
-        card.style.display = ok ? "" : "none";
-        if (ok) { groupVisible += 1; }
-      });
-      document.getElementById("hwGroupSection").style.display = groupVisible > 0 ? "" : "none";
-
-      var epccVisible = 0;
-      document.querySelectorAll("#hwEpccSection tbody tr").forEach(function (row) {
-        var tags = row.getAttribute("data-tags") || "";
-        var ok = f === "all" || tags.indexOf(f) !== -1;
-        row.style.display = ok ? "" : "none";
-        if (ok) { epccVisible += 1; }
-      });
-      document.getElementById("hwEpccSection").style.display = epccVisible > 0 ? "" : "none";
-    });
-  });
-
-  /* Course rendering & filters */
-  var currentCourseFilter = "all";
-  var courseQuery = "";
-
-  function scoreBadge(score) {
-    if (score === null) { return '<span class="badge b-grey">待查</span>'; }
-    if (score >= 4.5) { return '<span class="badge b-green">' + score.toFixed(1) + '</span>'; }
-    if (score >= 3.5) { return '<span class="badge b-blue">' + score.toFixed(1) + '</span>'; }
-    if (score >= 3.0) { return '<span class="badge b-amber">' + score.toFixed(1) + '</span>'; }
-    return '<span class="badge b-red">' + score.toFixed(1) + '</span>';
-  }
-
-  function attrBadge(val, goodVal) {
-    if (val === goodVal) { return '<span class="badge b-green">' + val + '</span>'; }
-    if (val === "待确认") { return '<span class="badge b-grey">待确认</span>'; }
-    return '<span class="badge b-amber">' + val + '</span>';
-  }
-
-  function renderCourses() {
-    var tbody = document.getElementById("courseTbody");
-    var q = courseQuery.trim().toLowerCase();
-    var rows = COURSES.filter(function (c) {
-      if (currentCourseFilter === "l1" && !c.l1) { return false; }
-      if (currentCourseFilter === "taken" && !c.taken) { return false; }
-      if (currentCourseFilter === "noexam" && c.exam !== "无考试") { return false; }
-      if (currentCourseFilter === "nosign" && c.sign !== "无签到") { return false; }
-      if (currentCourseFilter === "warn" && !c.warn) { return false; }
-      if (q) {
-        var hay = (c.name + " " + c.code + " " + c.note).toLowerCase();
-        if (hay.indexOf(q) === -1) { return false; }
-      }
-      return true;
-    });
-
-    if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-2);padding:26px;">没有匹配的课程，换个关键词或筛选条件试试。</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = rows.map(function (c) {
-      var tags = "";
-      if (c.l1) { tags += '<span class="badge b-blue">Level 1 推荐</span>'; }
-      if (c.taken) { tags += '<span class="badge b-green">学长实修 · ' + c.taken + '</span>'; }
-      if (c.warn) { tags += '<span class="badge b-red">谨慎权衡</span>'; }
-      return '<tr>' +
-        '<td><div class="course-name-cell">' + c.name + '</div><div style="font-size:11.5px;color:var(--ink-3);">' + c.code + '</div>' + (tags ? '<div class="course-tags">' + tags + '</div>' : '') + '</td>' +
-        '<td>' + scoreBadge(c.score) + '</td>' +
-        '<td>' + attrBadge(c.sign, "无签到") + '</td>' +
-        '<td>' + attrBadge(c.exam, "无考试") + '</td>' +
-        '<td style="color:var(--ink-2);">' + c.note + '</td>' +
-      '</tr>';
-    }).join("");
-  }
-
-  document.querySelectorAll("#courseFilters .chip").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      currentCourseFilter = btn.getAttribute("data-cf");
-      document.querySelectorAll("#courseFilters .chip").forEach(function (c) { c.classList.toggle("active", c === btn); });
-      renderCourses();
-    });
-  });
-
-  var courseSearchEl = document.getElementById("courseSearch");
-  courseSearchEl.addEventListener("input", function () {
-    courseQuery = courseSearchEl.value;
-    renderCourses();
-  });
-
-  /* Copy buttons */
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      copyText(btn.getAttribute("data-copy"));
-    });
-  });
-
-  /* Global Search */
-  var searchInput = document.getElementById("globalSearch");
-  var searchBox = document.getElementById("searchResults");
-
-  function renderSearch(q) {
-    var term = q.trim().toLowerCase();
-    if (!term) {
-      searchBox.classList.remove("open");
-      return;
-    }
-    var hits = SEARCH_INDEX.filter(function (item) {
-      return (item.title + " " + item.sub + " " + item.tag).toLowerCase().indexOf(term) !== -1;
-    }).slice(0, 8);
-
-    if (hits.length === 0) {
-      searchBox.innerHTML = '<div class="sr-empty">未找到「' + q.replace(/</g, "&lt;") + '」相关条目</div>';
-    } else {
-      searchBox.innerHTML = "";
-      hits.forEach(function (h) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sr-item";
-        btn.innerHTML = '<div><div class="sr-title">' + h.title + '</div><div class="sr-sub">' + h.sub + '</div></div><span class="sr-tag">' + h.tag + '</span>';
-        btn.addEventListener("click", function () {
-          searchBox.classList.remove("open");
-          searchInput.value = "";
-          switchView(h.nav);
-          if (h.courseQuery) {
-            currentCourseFilter = "all";
-            document.querySelectorAll("#courseFilters .chip").forEach(function (c) { c.classList.toggle("active", c.getAttribute("data-cf") === "all"); });
-            courseQuery = h.courseQuery;
-            courseSearchEl.value = h.courseQuery;
-            renderCourses();
-          }
-        });
-        searchBox.appendChild(btn);
-      });
-    }
-    searchBox.classList.add("open");
-  }
-
-  searchInput.addEventListener("input", function () { renderSearch(searchInput.value); });
-  searchInput.addEventListener("focus", function () { if (searchInput.value.trim()) { renderSearch(searchInput.value); } });
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest(".search-wrap")) { searchBox.classList.remove("open"); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && document.activeElement !== searchInput && document.activeElement !== courseSearchEl && document.activeElement.tagName !== "INPUT") {
-      e.preventDefault();
-      searchInput.focus();
-    } else if (e.key === "Escape") {
-      searchBox.classList.remove("open");
-      searchInput.blur();
-    }
-  });
-
-  /* Init */
-  renderChecklist();
-  renderCourses();
-  buildSshConfig();
-  var initHash = (location.hash || "").replace(/^#/, "");
-  if (VALID_VIEWS.indexOf(initHash) !== -1) {
-    switchView(initHash, false);
-  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
 })();
 </script>
 </body>
