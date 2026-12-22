@@ -75,6 +75,9 @@ p { margin: 0 0 20px; }
 .courses td:first-child { min-width: 10.5em; }
 .courses td:not(:first-child):not(:last-child) { white-space: nowrap; color: var(--muted); }
 .rows details.more { margin: 0; }
+.rows figure { margin: 0 0 6px; }
+.rows video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #000; }
+.rows figcaption { margin-top: 6px; font-family: var(--sans); }
 @media (max-width: 639px) {
   /* 手机上课程表的备注换到下一行，占满整行 */
   .courses tr { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em 2.4em 2.4em; column-gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -259,6 +262,10 @@ cat ~/.ssh/id_ed25519.pub</code></pre>
           <li>
             <div class="k"><a href="https://t3.codes" target="_blank" rel="noopener">T3 Code</a><span class="small">推荐</span></div>
             <div class="v">
+              <figure>
+                <video src="t3code-models.mp4" poster="t3code-models.jpg" width="1600" height="1226" autoplay muted loop playsinline preload="metadata"></video>
+                <figcaption class="small">“Wow Theo has ANOTHER favorite model. Doesn't it get exhausting changing models all the time?” Theo 是 T3 Code 的作者。在 T3 Code 里换模型只要点一下，Claude、GPT、Gemini 在同一个下拉框里。</figcaption>
+              </figure>
               <details class="more">
                 <summary>What is T3 Code?</summary>
                 <p>在手机上看自己电脑上 agent 的消息，还能同时用多家 agent（Claude Code、Codex 等）。</p>
