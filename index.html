@@ -214,15 +214,14 @@ export HF_HUB_CACHE=/hdata/huggingface/hub</code></pre>
         <h3>EPCC 公共 GPU 池</h3>
         <div class="table">
           <table>
-            <thead><tr><th>端口</th><th>GPU</th></tr></thead>
+            <thead><tr><th>节点</th><th>端口</th><th>GPU</th></tr></thead>
             <tbody>
-              <tr><td class="mono">8475</td><td>A40 × 4</td></tr>
-              <tr><td class="mono">8481</td><td>A100 × 1</td></tr>
-              <tr><td class="mono">8482</td><td>A100 × 1</td></tr>
-              <tr><td class="mono">8491</td><td>A40 × 4</td></tr>
-              <tr><td class="mono">8492</td><td>RTX 4090 × 2</td></tr>
-              <tr><td class="mono">8493</td><td>RTX 6000 Ada × 4</td></tr>
-              <tr><td class="mono">8494</td><td>RTX 6000 Ada × 4</td></tr>
+              <tr><td class="mono">a40-02</td><td class="mono">8474</td><td>A40 × 4</td></tr>
+              <tr><td class="mono">a100-01</td><td class="mono">8481</td><td>A100 × 1</td></tr>
+              <tr><td class="mono">a100-02</td><td class="mono">8482</td><td>A100 × 1</td></tr>
+              <tr><td class="mono">a40-01</td><td class="mono">8491</td><td>A40 × 4</td></tr>
+              <tr><td class="mono">4090-02</td><td class="mono">8492</td><td>RTX 4090 × 2</td></tr>
+              <tr><td class="mono">ada6000-02</td><td class="mono">8494</td><td>RTX 6000 Ada × 4</td></tr>
             </tbody>
           </table>
         </div>
@@ -232,9 +231,15 @@ export HF_HUB_CACHE=/hdata/huggingface/hub</code></pre>
         <h2>连接服务器</h2>
         <ol>
           <li>校外先开 SJTU VPN（<a href="https://net.sjtu.edu.cn/" target="_blank" rel="noopener">net.sjtu.edu.cn</a>），校园网直连。</li>
-          <li>生成密钥，把 <code>.pub</code> 公钥发去开户：本组的卡找张弛（4090 也可以找陈文昊），EPCC 公共池找微信大群的管理员。只能密钥登录，没有密码。
+          <li>生成 SSH 密钥：
             <pre><code>ssh-keygen -t ed25519
 cat ~/.ssh/id_ed25519.pub</code></pre>
+          </li>
+          <li>申请开户：
+            <ul>
+              <li><strong>本组服务器</strong>：把 <code>.pub</code> 公钥发给张弛（4090 也可以找陈文昊）。只能密钥登录，没有密码。</li>
+              <li><strong>EPCC 公共池</strong>：联系徐奥。访问 <a href="https://www.mkpasswd.net/index.php" target="_blank" rel="noopener">mkpasswd.net</a>，输入想要的密码，Type 选择 <code>crypt-sha512</code>，点击 Hash，把 Hashed 值连同姓名、年级、导师、硕士/博士和 SSH 公钥一起发给他。</li>
+            </ul>
           </li>
           <li>开户后登录。公共池的 IP 在大群置顶，端口见上表：
             <pre><code>ssh -p &lt;端口&gt; &lt;用户名&gt;@&lt;群内IP&gt;</code></pre>
